@@ -4,7 +4,7 @@ An embeddable code-view widget for Flutter, for viewing code and making
 **minor changes inside your app** — with syntax highlighting, a
 side-by-side/unified diff view, and per-line widgets.
 
-![Syntax-highlighted code view in ez_editor](docs/code_editor.png)
+![Syntax-highlighted code view in ez_editor](doc/code_editor.png)
 
 *Code view with syntax highlighting, line numbers, and folding — shown
 read-only, as an ADE would preview a file.*
@@ -118,13 +118,13 @@ CodeDiff(
 );
 ```
 
-![Side-by-side diff review in ez_editor](docs/diff_split.png)
+![Side-by-side diff review in ez_editor](doc/diff_split.png)
 
 *Split diff review — original (left) against the proposed change (right),
 with synchronized scrolling. This is the view an ADE shows before an
 agent's edit is applied.*
 
-![Unified diff review in ez_editor](docs/diff_single.png)
+![Unified diff review in ez_editor](doc/diff_single.png)
 
 *Unified diff review — removed lines above added lines in a single pane,
 for narrower panels.*

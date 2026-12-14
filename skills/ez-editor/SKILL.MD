@@ -1,3 +1,17 @@
+---
+name: ez-editor
+description: >-
+  Embed the ez_editor Flutter package for code viewing, minor edits, and
+  diff review: CodeEditor, CodeDiff (side-by-side or unified),
+  CodeLineWidget overlays, syntax highlighting via CodeHighlightTheme,
+  search/replace, autocomplete, and shortcuts. Use whenever integrating
+  or maintaining ez_editor, building a code surface for an Agent
+  Development Environment (ADE) like t3code, reviewing agent-proposed
+  changes or git diff patches, or replacing a plain TextField with a
+  multi-line code view — even if the user only says "show a diff" or
+  "let the user tweak the suggested code".
+---
+
 # ez_editor — Skills Guide
 
 Guide for coding agents integrating or maintaining `ez_editor` (package in
@@ -9,6 +23,12 @@ Re-Editor 0.10.0 — keep `LICENSE`/`NOTICE` attribution intact.
 Multi-line text/code editor widget for Flutter (use instead of `TextField`
 for code), plus a side-by-side/unified diff view and per-line overlay
 widgets. Syntax highlighting via Re-Highlight.
+
+Its main use case is an Agent Development Environment (ADE) like t3code:
+an agent proposes a change, the user reviews it in `CodeDiff`, makes a
+minor tweak in `CodeEditor` if needed, then accepts or rejects. Treat it
+as an embeddable code-view/minor-edit surface inside an app — not as a
+standalone full IDE/code editor.
 
 ## Requirements
 

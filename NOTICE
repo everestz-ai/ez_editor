@@ -1,0 +1,30 @@
+ez_editor
+=========
+
+ez_editor is a fork of Re-Editor 0.10.0 by Reqable
+(https://pub.dev/packages/re_editor), used under the MIT License.
+The original copyright notice is preserved in LICENSE.
+
+Copyright (c) 2026 aum — modifications in this fork:
+
+- CodeDiff: split and unified diff view with unified-patch parsing
+  (`CodeDiffResult.compare` / `compute` / `parse`), computed in an isolate.
+- CodeLineWidget: per-line widget overlays rendered in the gaps between
+  editor lines, with gap-aware field layout.
+- Highlight engine rewrite: grammar caching and deduplication, snapshot
+  restore, slim isolate payloads (grammar id instead of rule objects),
+  `CodeEditor.preload()`, and `CodeHighlightTheme.tokenize()`.
+- Isolate tasker rewrite: shared workers keyed by runnable, one-deep task
+  queue, error reporting without stopping shared workers.
+- PageUp/PageDown cursor movement and Insert copy/paste shortcuts;
+  several shortcut defaults remapped (see CHANGELOG.md).
+- `deleteForward()` removes an empty bracket pair around the cursor.
+- Uses the official Flutter split packages `cupertino_ui` and
+  `material_ui` instead of `flutter/cupertino.dart` /
+  `flutter/material.dart`.
+
+Upstream components shipped or depended upon:
+
+- Re-Editor and Re-Highlight by Reqable — MIT License (see LICENSE).
+- `isolate_manager`, `re_highlight`, `cupertino_ui`, `material_ui` —
+  distributed under their own licenses (see pub.dev).

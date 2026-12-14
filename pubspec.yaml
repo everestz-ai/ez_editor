@@ -1,0 +1,30 @@
+name: ez_editor
+description: A lightweight text and code editor widget for Flutter, with syntax highlighting, a diff view, and per-line widgets.
+version: 0.1.0
+# repository: https://github.com/<owner>/ez_editor
+
+topics:
+  - editor
+  - flutter
+  - code-editor
+  - text-editing
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  cupertino_ui: any
+  flutter:
+    sdk: flutter
+    
+  isolate_manager: ^6.3.2
+  material_ui: ^1.1.0
+  re_highlight: ^0.0.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+    
+  path: ^1.8.2
+  very_good_analysis: ^11.0.0

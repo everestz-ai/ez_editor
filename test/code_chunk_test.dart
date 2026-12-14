@@ -9,8 +9,8 @@ void main() {
           CodeLineEditingController(),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200), () {
-          expect(controller.value, const []);
+        await Future<void>.delayed(const Duration(milliseconds: 200), () {
+          expect(controller.value, const <CodeChunk>[]);
           controller.dispose();
         });
       }
@@ -19,7 +19,7 @@ void main() {
           CodeLineEditingController.fromText('{\n\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [CodeChunk(0, 2)]);
         controller.dispose();
       }
@@ -34,9 +34,9 @@ void main() {
           CodeLineEditingController(),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.collapse(0);
-        expect(controller.value, const []);
+        expect(controller.value, const <CodeChunk>[]);
         controller.dispose();
       }
       // Non-Empty content, but no chunk
@@ -45,9 +45,9 @@ void main() {
           CodeLineEditingController.fromText('abc'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.collapse(0);
-        expect(controller.value, const []);
+        expect(controller.value, const <CodeChunk>[]);
         controller.dispose();
       }
       // Have a chunk, but nothing to collapse
@@ -56,7 +56,7 @@ void main() {
           CodeLineEditingController.fromText('{\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [CodeChunk(0, 1)]);
         controller.collapse(0);
         expect(controller.value, const [CodeChunk(0, 1)]);
@@ -71,7 +71,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [CodeChunk(0, 2)]);
         controller.collapse(0);
         expect(controller.value, const [CodeChunk(0, 1)]);
@@ -93,7 +93,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [
           CodeChunk(0, 10),
           CodeChunk(2, 8),
@@ -109,7 +109,7 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('{'),
             CodeLine('[', [
               CodeLine('abc'),
@@ -118,7 +118,7 @@ void main() {
             ]),
             CodeLine(']'),
             CodeLine('}'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -128,7 +128,7 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('{', [
               CodeLine('[', [
                 CodeLine('abc'),
@@ -138,7 +138,7 @@ void main() {
               CodeLine(']'),
             ]),
             CodeLine('}'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -147,7 +147,7 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{', [
-              CodeLine(''),
+              CodeLine.empty,
               CodeLine('{', [
                 CodeLine('[', [
                   CodeLine('abc'),
@@ -157,7 +157,7 @@ void main() {
                 CodeLine(']'),
               ]),
               CodeLine('}'),
-              CodeLine(''),
+              CodeLine.empty,
             ]),
             CodeLine('}'),
           ]),
@@ -175,7 +175,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [
           CodeChunk(0, 2),
           CodeChunk(2, 4),
@@ -192,13 +192,13 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -212,12 +212,12 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -231,11 +231,11 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -249,10 +249,10 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -266,7 +266,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [
           CodeChunk(0, 2),
           CodeChunk(2, 4),
@@ -284,12 +284,12 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine.empty,
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -304,11 +304,11 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine.empty,
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -323,10 +323,10 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine.empty,
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -340,10 +340,10 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -357,9 +357,9 @@ void main() {
           CodeLineEditingController(),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.expand(0);
-        expect(controller.value, const []);
+        expect(controller.value, const <CodeChunk>[]);
         controller.dispose();
       }
       // Non-Empty content, but no chunk
@@ -368,9 +368,9 @@ void main() {
           CodeLineEditingController.fromText('abc'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.expand(0);
-        expect(controller.value, const []);
+        expect(controller.value, const <CodeChunk>[]);
         controller.dispose();
       }
       // Have a chunk, but nothing to expand
@@ -379,7 +379,7 @@ void main() {
           CodeLineEditingController.fromText('{\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [CodeChunk(0, 1)]);
         controller.expand(0);
         expect(controller.value, const [CodeChunk(0, 1)]);
@@ -397,7 +397,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [CodeChunk(0, 1)]);
         controller.expand(0);
         expect(controller.value, const [CodeChunk(0, 2)]);
@@ -412,7 +412,7 @@ void main() {
         final editingController = CodeLineEditingController(
           codeLines: CodeLines.of(const [
             CodeLine('{', [
-              CodeLine(''),
+              CodeLine.empty,
               CodeLine('{', [
                 CodeLine('[', [
                   CodeLine('abc'),
@@ -422,7 +422,7 @@ void main() {
                 CodeLine(']'),
               ]),
               CodeLine('}'),
-              CodeLine(''),
+              CodeLine.empty,
             ]),
             CodeLine('}'),
           ]),
@@ -431,7 +431,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [CodeChunk(0, 1)]);
         controller.expand(0);
         expect(controller.value, const [CodeChunk(0, 5)]);
@@ -439,7 +439,7 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('{', [
               CodeLine('[', [
                 CodeLine('abc'),
@@ -449,7 +449,7 @@ void main() {
               CodeLine(']'),
             ]),
             CodeLine('}'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -459,7 +459,7 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('{'),
             CodeLine('[', [
               CodeLine('abc'),
@@ -468,7 +468,7 @@ void main() {
             ]),
             CodeLine(']'),
             CodeLine('}'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -482,7 +482,7 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('{'),
             CodeLine('['),
             CodeLine('abc'),
@@ -490,7 +490,7 @@ void main() {
             CodeLine('bar'),
             CodeLine(']'),
             CodeLine('}'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -500,10 +500,10 @@ void main() {
       {
         final editingController = CodeLineEditingController(
           codeLines: CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -511,7 +511,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [
           CodeChunk(0, 1),
           CodeChunk(1, 2),
@@ -529,10 +529,10 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine.empty,
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -547,11 +547,11 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine.empty,
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -566,12 +566,12 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine.empty,
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -586,13 +586,13 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -602,10 +602,10 @@ void main() {
       {
         final editingController = CodeLineEditingController(
           codeLines: CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}'),
           ]),
         );
@@ -613,7 +613,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.value, const [
           CodeChunk(0, 1),
           CodeChunk(1, 2),
@@ -630,11 +630,11 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -648,12 +648,12 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
-            CodeLine('}{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
+            CodeLine('}{', [CodeLine.empty]),
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -667,13 +667,13 @@ void main() {
         expect(
           editingController.codeLines,
           CodeLines.of(const [
-            CodeLine('{', [CodeLine('')]),
+            CodeLine('{', [CodeLine.empty]),
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -688,13 +688,13 @@ void main() {
           editingController.codeLines,
           CodeLines.of(const [
             CodeLine('{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}{'),
-            CodeLine(''),
+            CodeLine.empty,
             CodeLine('}'),
           ]),
         );
@@ -710,7 +710,7 @@ void main() {
         editingController,
         const DefaultCodeChunkAnalyzer(),
       );
-      await Future.delayed(const Duration(milliseconds: 200));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
       controller.collapse(2);
       expect(controller.value, const [
         CodeChunk(0, 2),
@@ -722,12 +722,12 @@ void main() {
         editingController.codeLines,
         CodeLines.of(const [
           CodeLine('{'),
-          CodeLine(''),
-          CodeLine('}{', [CodeLine('')]),
+          CodeLine.empty,
+          CodeLine('}{', [CodeLine.empty]),
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}'),
         ]),
       );
@@ -742,11 +742,11 @@ void main() {
         editingController.codeLines,
         CodeLines.of(const [
           CodeLine('{'),
-          CodeLine(''),
-          CodeLine('}{', [CodeLine('')]),
-          CodeLine('}{', [CodeLine('')]),
+          CodeLine.empty,
+          CodeLine('}{', [CodeLine.empty]),
+          CodeLine('}{', [CodeLine.empty]),
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}'),
         ]),
       );
@@ -761,12 +761,12 @@ void main() {
         editingController.codeLines,
         CodeLines.of(const [
           CodeLine('{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}{'),
-          CodeLine(''),
-          CodeLine('}{', [CodeLine('')]),
+          CodeLine.empty,
+          CodeLine('}{', [CodeLine.empty]),
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}'),
         ]),
       );
@@ -781,13 +781,13 @@ void main() {
         editingController.codeLines,
         CodeLines.of(const [
           CodeLine('{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}{'),
-          CodeLine(''),
+          CodeLine.empty,
           CodeLine('}'),
         ]),
       );
@@ -800,7 +800,7 @@ void main() {
           CodeLineEditingController(),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.findByIndex(0), null);
         expect(controller.findByIndex(1), null);
         controller.dispose();
@@ -810,7 +810,7 @@ void main() {
           CodeLineEditingController.fromText('{\n\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.findByIndex(0), const CodeChunk(0, 2));
         expect(controller.findByIndex(1), null);
         controller.dispose();
@@ -820,7 +820,7 @@ void main() {
           CodeLineEditingController.fromText('{\n{\n{\n\n}\n}\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.findByIndex(0), const CodeChunk(0, 6));
         expect(controller.findByIndex(1), const CodeChunk(1, 5));
         expect(controller.findByIndex(2), const CodeChunk(2, 4));
@@ -837,7 +837,7 @@ void main() {
           CodeLineEditingController.fromText('{\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.canCollapse(0), false);
         controller.dispose();
       }
@@ -846,7 +846,7 @@ void main() {
           CodeLineEditingController.fromText('{\n\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.canCollapse(0), true);
         expect(controller.canCollapse(1), false);
         controller.dispose();
@@ -856,7 +856,7 @@ void main() {
           CodeLineEditingController.fromText('{\n{\n{\n\n}\n}\n}'),
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.canCollapse(0), true);
         expect(controller.canCollapse(1), true);
         expect(controller.canCollapse(2), true);
@@ -877,7 +877,7 @@ void main() {
           editingController,
           const DefaultCodeChunkAnalyzer(),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           editingController.codeLines,
           CodeLines.of(const [
@@ -893,7 +893,7 @@ void main() {
           CodeLine('abc', [CodeLine('foo'), CodeLine('bar')]),
           CodeLine('abc', [CodeLine('foo'), CodeLine('bar')]),
         ]);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           editingController.codeLines,
           CodeLines.of(const [
@@ -915,7 +915,7 @@ void main() {
           CodeLine('}'),
           CodeLine('abc', [CodeLine('foo'), CodeLine('bar')]),
         ]);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           editingController.codeLines,
           CodeLines.of(const [

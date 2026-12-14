@@ -5,6 +5,7 @@ part of 'ez_editor.dart';
 /// and many theme styles.
 ///
 /// Please see [Re-Highlight](https://reqable/re-highlight).
+@immutable
 class CodeHighlightTheme {
   const new({
     required this.language,
@@ -56,6 +57,7 @@ typedef CodeHighlightToken = ({String text, String? scope});
 /// syntax highlighting.
 ///
 /// The issue see https://github.com/dart-lang/sdk/issues/48425
+@immutable
 class CodeHighlightThemeMode {
   const new({
     required this.mode,

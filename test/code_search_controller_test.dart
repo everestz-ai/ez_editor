@@ -25,7 +25,7 @@ void main() {
           ),
         );
         expect(controller.allMatchSelections, null);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.allMatchSelections, const [
           CodeLineSelection(
             baseIndex: 0,
@@ -49,7 +49,7 @@ void main() {
           ),
         );
         expect(controller.allMatchSelections, null);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.allMatchSelections, const [
           CodeLineSelection(
             baseIndex: 0,
@@ -85,7 +85,7 @@ void main() {
           ),
         );
         expect(controller.allMatchSelections, null);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(controller.allMatchSelections, const [
           CodeLineSelection(
             baseIndex: 0,
@@ -131,7 +131,7 @@ void main() {
           ),
         );
         expect(controller.currentMatchSelection, null);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           controller.currentMatchSelection,
           const CodeLineSelection(
@@ -156,7 +156,7 @@ void main() {
           ),
         );
         expect(controller.currentMatchSelection, null);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           controller.currentMatchSelection,
           const CodeLineSelection(
@@ -197,7 +197,7 @@ void main() {
           ),
         );
         expect(controller.currentMatchSelection, null);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           controller.currentMatchSelection,
           const CodeLineSelection(
@@ -261,7 +261,7 @@ void main() {
           controller.findInputController.selection,
           const TextSelection(baseOffset: 0, extentOffset: 1),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           controller.value,
           CodeFindValue(
@@ -286,7 +286,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: false,
             ),
           ),
@@ -343,7 +343,7 @@ void main() {
           controller.findInputController.selection,
           const TextSelection(baseOffset: 0, extentOffset: 1),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           controller.value,
           CodeFindValue(
@@ -368,7 +368,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: false,
             ),
           ),
@@ -463,7 +463,7 @@ void main() {
         );
         controller.findMode();
         controller.findInputController.text = 'a';
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           controller.value,
           CodeFindValue(
@@ -500,7 +500,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abcabcabc')]),
+              codeLines: CodeLines.of(const [CodeLine('abcabcabc')]),
               dirty: false,
             ),
           ),
@@ -542,7 +542,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abcabcabc')]),
+              codeLines: CodeLines.of(const [CodeLine('abcabcabc')]),
               dirty: false,
             ),
           ),
@@ -559,20 +559,20 @@ void main() {
             replaceMode: false,
             result: CodeFindResult(
               index: 1,
-              matches: [
-                const CodeLineSelection(
+              matches: const [
+                CodeLineSelection(
                   baseIndex: 0,
                   baseOffset: 0,
                   extentIndex: 0,
                   extentOffset: 1,
                 ),
-                const CodeLineSelection(
+                CodeLineSelection(
                   baseIndex: 0,
                   baseOffset: 3,
                   extentIndex: 0,
                   extentOffset: 4,
                 ),
-                const CodeLineSelection(
+                CodeLineSelection(
                   baseIndex: 0,
                   baseOffset: 6,
                   extentIndex: 0,
@@ -584,7 +584,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abcabcabc')]),
+              codeLines: CodeLines.of(const [CodeLine('abcabcabc')]),
               dirty: false,
             ),
           ),
@@ -689,7 +689,7 @@ void main() {
         );
         controller.findMode();
         controller.findInputController.text = 'a';
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         expect(
           editingController.codeLines,
           CodeLines.of(const [
@@ -775,19 +775,19 @@ void main() {
         controller.replaceMode();
         controller.findInputController.text = 'a';
         controller.replaceInputController.text = 'b';
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
           CodeLines.of(const [CodeLine('bbcabcabc')]),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
           CodeLines.of(const [CodeLine('bbcbbcabc')]),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
@@ -805,7 +805,7 @@ void main() {
         controller.replaceMode();
         controller.findInputController.text = 'a';
         controller.replaceInputController.text = 'a';
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
@@ -817,7 +817,7 @@ void main() {
         );
         expect(controller.value?.result?.index, 1);
         expect(controller.value?.result?.dirty, false);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
@@ -829,7 +829,7 @@ void main() {
         );
         expect(controller.value?.result?.index, 2);
         expect(controller.value?.result?.dirty, false);
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
@@ -857,7 +857,7 @@ void main() {
         controller.replaceMode();
         controller.findInputController.text = 'a';
         controller.replaceInputController.text = 'b';
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
@@ -869,7 +869,7 @@ void main() {
             CodeLine('abc', [CodeLine('foo'), CodeLine('bar')]),
           ]),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,
@@ -881,7 +881,7 @@ void main() {
             CodeLine('abc', [CodeLine('foo'), CodeLine('bar')]),
           ]),
         );
-        await Future.delayed(const Duration(milliseconds: 200));
+        await Future<void>.delayed(const Duration(milliseconds: 200));
         controller.replaceMatch();
         expect(
           editingController.codeLines,

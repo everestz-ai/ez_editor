@@ -19,18 +19,18 @@ class _CodeField extends SingleChildRenderObjectWidget {
     required this.selectionColor,
     required this.highlightColor,
     required this.cursorColor,
-    floatingCursorColor,
-    this.cursorLineColor,
-    this.chunkIndicatorColor,
     required this.cursorWidth,
-    floatingCursorWidth,
     required this.padding,
     required this.readOnly,
-    this.maxLengthSingleLineRendering,
     required this.startHandleLayerLink,
     required this.endHandleLayerLink,
     required this.lineWidgets,
-  }) : assert(codes.isNotEmpty),
+    Color? floatingCursorColor,
+    this.cursorLineColor,
+    this.chunkIndicatorColor,
+    double? floatingCursorWidth,
+    this.maxLengthSingleLineRendering,
+  }) : assert(codes.isNotEmpty, 'codes must not be empty'),
        floatingCursorColor = floatingCursorColor ?? cursorColor,
        floatingCursorWidth = floatingCursorWidth ?? cursorWidth;
 
@@ -1280,7 +1280,7 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
           }
           delta += paragraph.paragraph.height - _preferredLineHeight;
         }
-        assert(startIndex >= 0);
+        assert(startIndex >= 0, 'startIndex must have been found');
         _verticalViewport.correctBy(-delta);
         _displayParagraphs.clear();
         _displayParagraphs.addAll(
@@ -1647,7 +1647,7 @@ class _CodeFieldExtraRender extends RenderBox {
   @override
   void paint(PaintingContext context, Offset offset) {
     final parent = this.parent;
-    assert(parent != null);
+    assert(parent != null, 'parent must not be null');
     // _Trace.begin('CodeField ExtraRender');
     final canvas = context.canvas;
     canvas.save();
@@ -1871,7 +1871,7 @@ class _CodeFieldSelectionPainter extends _CodeFieldSelectionsPainter {
 }
 
 class _CodeFieldHighlightPainter extends _CodeFieldSelectionsPainter {
-  new(super.color, super.selections);
+  new(super._color, super._selections);
 }
 
 class _CodeFieldCursorPainter extends _CodeFieldExtraPainter {

@@ -11,8 +11,9 @@ typedef CodeIndicatorBuilder = Widget Function(
   CodeIndicatorValueNotifier notifier,
 );
 
+@immutable
 class CodeIndicatorValue {
-  new({required this.paragraphs, this.focusedIndex = -1});
+  const new({required this.paragraphs, this.focusedIndex = -1});
 
   final List<CodeLineRenderParagraph> paragraphs;
   final int focusedIndex;
@@ -85,7 +86,7 @@ class DefaultCodeLineNumber extends LeafRenderObjectWidget {
 
   TextStyle _useCodeTextStyle(BuildContext context, bool focused) {
     final editor = context.findAncestorWidgetOfExactType<_CodeEditable>();
-    assert(editor != null);
+    assert(editor != null, 'Must be a descendant of CodeEditor');
     return editor!.textStyle.copyWith(
       color: focused ? null : editor.textStyle.color?.withAlpha(128),
     );
@@ -142,7 +143,7 @@ class DefaultCodeChunkIndicator extends LeafRenderObjectWidget {
 
   Color? _useCodeTextColor(BuildContext context) {
     final editor = context.findAncestorWidgetOfExactType<_CodeEditable>();
-    assert(editor != null);
+    assert(editor != null, 'Must be a descendant of CodeEditor');
     return editor!.textStyle.color?.withAlpha(128);
   }
 }

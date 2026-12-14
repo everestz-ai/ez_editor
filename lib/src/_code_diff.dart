@@ -221,9 +221,11 @@ List<_DiffOperation> _diffSequence<T>(List<T> before, List<T> after) {
 
 List<_DiffOperation> _backtrackDiff(List<Map<int, int>> trace, int x, int y) {
   final reversed = <_DiffOperation>[];
+  var currentX = x;
+  var currentY = y;
   for (var distance = trace.length - 1; distance >= 0; distance--) {
     final frontier = trace[distance];
-    final diagonal = x - y;
+    final diagonal = currentX - currentY;
     final previousDiagonal =
         diagonal == -distance ||
             (diagonal != distance &&
@@ -232,18 +234,18 @@ List<_DiffOperation> _backtrackDiff(List<Map<int, int>> trace, int x, int y) {
         : diagonal - 1;
     final previousX = frontier[previousDiagonal] ?? 0;
     final previousY = previousX - previousDiagonal;
-    while (x > previousX && y > previousY) {
+    while (currentX > previousX && currentY > previousY) {
       reversed.add(_DiffOperation.equal);
-      x--;
-      y--;
+      currentX--;
+      currentY--;
     }
     if (distance == 0) break;
-    if (x == previousX) {
+    if (currentX == previousX) {
       reversed.add(_DiffOperation.add);
-      y--;
+      currentY--;
     } else {
       reversed.add(_DiffOperation.remove);
-      x--;
+      currentX--;
     }
   }
   return reversed.reversed.toList();

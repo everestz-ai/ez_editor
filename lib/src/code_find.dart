@@ -6,6 +6,7 @@ typedef CodeFindBuilder = PreferredSizeWidget Function(
   bool readonly,
 );
 
+@immutable
 class CodeFindValue {
   const new({
     required this.option,
@@ -64,6 +65,7 @@ class CodeFindValue {
   }
 }
 
+@immutable
 class CodeFindOption {
   const new({
     required this.pattern,
@@ -115,6 +117,7 @@ class CodeFindOption {
   }
 }
 
+@immutable
 class CodeFindResult {
   const new({
     required this.index,

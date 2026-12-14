@@ -38,7 +38,9 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
       options: options,
     );
     if (text != null && text.isNotEmpty) {
-      text.codeLinesAsync.then((value) => controller.codeLines = value);
+      unawaited(
+        text.codeLinesAsync.then((value) => controller.codeLines = value),
+      );
     }
     return controller;
   }
@@ -179,15 +181,17 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
 
   @override
   set textAsync(String value) {
-    value.codeLinesAsync
-        .then((value) {
-          runRevocableOp(() {
-            this.value = CodeLineEditingValue(codeLines: value);
-          });
-        })
-        .onError((error, stackTrace) {
-          // Should not happen
-        });
+    unawaited(
+      value.codeLinesAsync
+          .then((value) {
+            runRevocableOp(() {
+              this.value = CodeLineEditingValue(codeLines: value);
+            });
+          })
+          .onError((error, stackTrace) {
+            // Should not happen
+          }),
+    );
   }
 
   @override
@@ -265,7 +269,7 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
     }
     if (_preEditLineIndex != selection.extentIndex) {
       _preEditLineIndex = selection.extentIndex;
-      _cache.markNewRecord(true);
+      _cache.markNewRecord = true;
     }
     value = value.copyWith(
       codeLines: newCodeLines,
@@ -275,7 +279,7 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
       ),
       composing: newComposing,
     );
-    _cache.markNewRecord(false);
+    _cache.markNewRecord = false;
     makeCursorCenterIfInvisible();
   }
 
@@ -971,7 +975,7 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
 
   @override
   void cut() {
-    copy();
+    unawaited(copy());
     if (selection.isCollapsed) {
       deleteSelectionLines();
     } else {
@@ -981,13 +985,15 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
 
   @override
   void paste() {
-    Clipboard.getData(Clipboard.kTextPlain).then((data) {
-      final text = data?.text;
-      if (text == null || text.isEmpty) {
-        return;
-      }
-      replaceSelection(text);
-    });
+    unawaited(
+      Clipboard.getData(Clipboard.kTextPlain).then((data) {
+        final text = data?.text;
+        if (text == null || text.isEmpty) {
+          return;
+        }
+        replaceSelection(text);
+      }),
+    );
   }
 
   @override
@@ -1141,9 +1147,9 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
 
   @override
   void runRevocableOp(VoidCallback op) {
-    _cache.markNewRecord(true);
+    _cache.markNewRecord = true;
     op();
-    _cache.markNewRecord(false);
+    _cache.markNewRecord = false;
   }
 
   @override
@@ -1677,7 +1683,7 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
       newCodeLines = CodeLines.from(codeLines);
       newCodeLines[selection.extentIndex] = outdentCodeLine;
     } else {
-      final outdentCodeLines = CodeLines.of([]);
+      final outdentCodeLines = CodeLines.of(const []);
       var lastSkipped = false;
       for (var i = selection.startIndex; i <= selection.endIndex; i++) {
         // Do not apply outdent to the last line if the offset is 0
@@ -2121,8 +2127,8 @@ class _CodeLineEditingCache {
     controller.removeListener(_onValueChanged);
   }
 
-  void markNewRecord(bool flag) {
-    _markNewRecord = flag;
+  set markNewRecord(bool value) {
+    _markNewRecord = value;
   }
 
   void _onValueChanged() {
@@ -2206,13 +2212,9 @@ class _CodeLineEditingControllerDelegate implements CodeLineEditingController {
   /// Moves every listener from the current delegate to [value].
   set delegate(CodeLineEditingController value) {
     if (_hasDelegate) {
-      for (final listener in _listeners) {
-        _delegate.removeListener(listener);
-      }
+      _listeners.forEach(_delegate.removeListener);
     }
-    for (final listener in _listeners) {
-      value.addListener(listener);
-    }
+    _listeners.forEach(value.addListener);
     _delegate = value;
     _hasDelegate = true;
     notifyListeners();

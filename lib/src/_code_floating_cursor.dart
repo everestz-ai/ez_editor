@@ -105,6 +105,7 @@ class _CodeFloatingCursorController
   Offset? get floatingCursorOffset => value.floatingCursorOffset;
 }
 
+@immutable
 class _FloatingCursorState {
   const new({
     this.floatingCursorOffset,

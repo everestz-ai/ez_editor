@@ -22,6 +22,7 @@ abstract class CodePrompt {
 }
 
 /// The keyword autocomplate prompt. such as 'return', 'class', 'new' and so on.
+@immutable
 class CodeKeywordPrompt extends CodePrompt {
   const new({required super.word});
 
@@ -50,6 +51,7 @@ class CodeKeywordPrompt extends CodePrompt {
 /// type definitions also need to be provided.
 ///
 /// If a line of code is 'String foo;', 'foo' is the word and 'String' is the type.
+@immutable
 class CodeFieldPrompt extends CodePrompt {
   const new({
     required super.word,
@@ -88,6 +90,7 @@ class CodeFieldPrompt extends CodePrompt {
 }
 
 /// The function autocomplate prompt.
+@immutable
 class CodeFunctionPrompt extends CodePrompt {
   const new({
     required super.word,
@@ -255,7 +258,7 @@ abstract class DefaultCodeAutocompletePromptsBuilder
 ///
 /// The following is a common usage.
 ///
-/// ```
+/// ```dart
 /// CodeAutocomplete(
 ///   viewBuilder: (context, notifier, onSelected) {
 ///     // TODO build the options list widget.

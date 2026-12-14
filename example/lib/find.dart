@@ -27,8 +27,8 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
   const new({
     super.key,
     required this.controller,
-    this.margin = _kDefaultFindMargin,
     required this.readOnly,
+    this.margin = _kDefaultFindMargin,
     this.iconSelectedColor,
     this.iconColor,
     this.iconSize = _kDefaultFindIconSize,
@@ -41,7 +41,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
       filled: true,
       contentPadding: _kDefaultFindInputContentPadding,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.all(Radius.circular(0)),
+        borderRadius: BorderRadius.zero,
         gapPadding: 0,
       ),
     ),
@@ -74,7 +74,7 @@ class CodeFindPanelView extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     if (controller.value == null) {
-      return const SizedBox(width: 0, height: 0);
+      return const SizedBox.shrink();
     }
     return Container(
       margin: margin,

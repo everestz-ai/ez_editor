@@ -174,7 +174,7 @@ class _CodeDiffBodyState extends State<_CodeDiffBody> {
 /// What a pane shows of each row: one side, or both sides in sequence.
 enum _CodeDiffSide { original, modified, unified }
 
-/// A line of a pane: [row] seen from its original or its modified side.
+/// A line of a pane: `row` seen from its original or its modified side.
 typedef _CodeDiffPaneLine = ({CodeDiffLine row, bool original});
 
 /// Null for an alignment gap or a hunk header.

@@ -28,7 +28,7 @@ class _CodeInputController extends ChangeNotifier
 
   GlobalKey? _editorKey;
 
-  void bindEditor(GlobalKey key) {
+  set editorKey(GlobalKey key) {
     _editorKey = key;
   }
 
@@ -147,8 +147,7 @@ class _CodeInputController extends ChangeNotifier
     var smartChange = false;
     for (final delta in textEditingDeltas) {
       if (_autocompleteSymbols) {
-        final newDelta = _SmartTextEditingDelta(delta)
-            .apply(selection);
+        final newDelta = _SmartTextEditingDelta(delta).apply(selection);
         if (newDelta != delta) {
           smartChange = true;
         }
@@ -198,8 +197,7 @@ class _CodeInputController extends ChangeNotifier
           finalCursorSelection: selection,
         );
       case FloatingCursorDragState.Update:
-        final updatedOffset =
-            _floatingCursorStartingOffset + point.offset!;
+        final updatedOffset = _floatingCursorStartingOffset + point.offset!;
 
         final topBound = render.paintBounds.top + render.paddingTop;
         final leftBound = render.paintBounds.left + render.paddingLeft;
@@ -207,8 +205,7 @@ class _CodeInputController extends ChangeNotifier
             render.paintBounds.bottom -
             render.paddingBottom -
             render.floatingCursorHeight;
-        final rightBound =
-            render.paintBounds.right - render.paddingRight;
+        final rightBound = render.paintBounds.right - render.paddingRight;
 
         // Clamp the offset coordinates to the paint bounds
         final clampedUpdatedOffset = Offset(
@@ -225,8 +222,9 @@ class _CodeInputController extends ChangeNotifier
         )!;
 
         // The offset at which the actual cursor would end up if floating cursor was terminated now.
-        final snappedNewOffset = render
-            .calculateTextPositionViewportOffset(newPosition);
+        final snappedNewOffset = render.calculateTextPositionViewportOffset(
+          newPosition,
+        );
 
         final newSelection = CodeLineSelection.fromPosition(
           position: newPosition,

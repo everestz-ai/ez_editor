@@ -148,7 +148,7 @@ class _CodeSelectionGestureDetectorState
           onPointerDown: (event) {
             _tapping = render.isValidPointer2(event.position);
             // A trick, delay the focus request here to avoid loss.
-            Future(widget.inputController.ensureInput);
+            unawaited(Future(widget.inputController.ensureInput));
             _onDesktopTapDown(event.position);
           },
           onPointerUp: (event) {
@@ -585,7 +585,7 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
 
   @override
   void showToolbar(BuildContext context, Offset globalPosition) {
-    globalPosition = _clampPosition(globalPosition);
+    final clampedPosition = _clampPosition(globalPosition);
     final editingRegion = Rect.fromPoints(
       ensureRender.localToGlobal(Offset.zero),
       ensureRender.localToGlobal(ensureRender.size.bottomRight(Offset.zero)),
@@ -599,7 +599,7 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
               selection.start,
               false,
             ) ??
-            globalPosition,
+            clampedPosition,
       );
     } else {
       var startPosition =
@@ -619,10 +619,10 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
       }
       if (startPosition.dy <= editingRegion.top + lineHeight &&
           endPosition.dy >= editingRegion.bottom - lineHeight) {
-        anchors = TextSelectionToolbarAnchors(primaryAnchor: globalPosition);
+        anchors = TextSelectionToolbarAnchors(primaryAnchor: clampedPosition);
       } else {
-        final distanceToStart = (globalPosition - startPosition).distance;
-        final distanceToEnd = (globalPosition - endPosition).distance;
+        final distanceToStart = (clampedPosition - startPosition).distance;
+        final distanceToEnd = (clampedPosition - endPosition).distance;
         if (distanceToStart < distanceToEnd) {
           anchors = TextSelectionToolbarAnchors(
             primaryAnchor: startPosition,
@@ -743,13 +743,14 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
   }
 
   Widget _buildStartHandle(BuildContext context, TextSelectionHandleType type) {
-    if (kIsIOS && type == TextSelectionHandleType.collapsed) {
-      type = TextSelectionHandleType.right;
+    var handleType = type;
+    if (kIsIOS && handleType == TextSelectionHandleType.collapsed) {
+      handleType = TextSelectionHandleType.right;
     }
     return CodeEditorTapRegion(
       child: ExcludeSemantics(
         child: _SelectionHandleOverlay(
-          type: type,
+          type: handleType,
           handleLayerLink: startHandleLayerLink,
           onSelectionHandleTapped: () {
             final position = ensureRender.calculateTextPositionScreenOffset(
@@ -853,7 +854,7 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
     if (controller.selection.isCollapsed) {
       newSelection = CodeLineSelection.fromPosition(position: position);
       if (controller.selection != newSelection) {
-        HapticFeedback.selectionClick();
+        unawaited(HapticFeedback.selectionClick());
       }
       controller.selection = newSelection;
       return;
@@ -873,7 +874,7 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
         return;
       }
       if (controller.selection != newSelection) {
-        HapticFeedback.selectionClick();
+        unawaited(HapticFeedback.selectionClick());
       }
     } else {
       newSelection = CodeLineSelection(
@@ -939,7 +940,7 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
     if (controller.selection.isCollapsed) {
       newSelection = CodeLineSelection.fromPosition(position: position);
       if (controller.selection != newSelection) {
-        HapticFeedback.selectionClick();
+        unawaited(HapticFeedback.selectionClick());
       }
       controller.selection = newSelection;
       return;
@@ -960,7 +961,7 @@ class _MobileSelectionOverlayController implements _SelectionOverlayController {
         return;
       }
       if (controller.selection != newSelection) {
-        HapticFeedback.selectionClick();
+        unawaited(HapticFeedback.selectionClick());
       }
     } else {
       newSelection = CodeLineSelection(

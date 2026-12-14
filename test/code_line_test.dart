@@ -212,7 +212,7 @@ void main() {
           CodeLine('bar'),
         ]).copyWith(text: '123', chunks: const []);
         expect(codeLine.text, '123');
-        expect(codeLine.chunks, const []);
+        expect(codeLine.chunks, const <CodeLine>[]);
       }
     });
   });
@@ -236,13 +236,13 @@ void main() {
         expect(codeLine1, codeLine2);
       }
       {
-        final codeLine1 = CodeLine('abc' * 1, [
-          const CodeLine('foo'),
-          const CodeLine('bar'),
+        final codeLine1 = CodeLine('abc' * 1, const [
+          CodeLine('foo'),
+          CodeLine('bar'),
         ]);
-        final codeLine2 = CodeLine('abc' * 2, [
-          const CodeLine('foo'),
-          const CodeLine('bar'),
+        final codeLine2 = CodeLine('abc' * 2, const [
+          CodeLine('foo'),
+          CodeLine('bar'),
         ]);
         expect(codeLine1 == codeLine2, false);
       }

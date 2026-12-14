@@ -218,7 +218,7 @@ class _CodeParagraphProvider {
   ui.TextStyle? _style;
   ui.ParagraphConstraints? _constraints;
   ui.ParagraphStyle? _paragraphStyle;
-  double? _preferredLineHeight;
+  late double _preferredLineHeight;
   int? _maxLengthSingleLineRendering;
 
   void updateBaseStyle(TextStyle style) {
@@ -327,7 +327,7 @@ class _CodeParagraphProvider {
       span: span,
       paragraph: paragraph,
       trucated: trucated,
-      preferredLineHeight: _preferredLineHeight!,
+      preferredLineHeight: _preferredLineHeight,
     );
   }
 }

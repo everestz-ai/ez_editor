@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CodeFindOption getter ', () {
-    test('`regExp`', () async {
+    test('`regExp`', () {
       {
         const option = CodeFindOption(
           pattern: 'a',
@@ -39,7 +39,7 @@ void main() {
     });
   });
   group('CodeFindOption method ', () {
-    test('`copyWith`', () async {
+    test('`copyWith`', () {
       const option = CodeFindOption(
         pattern: '',
         caseSensitive: false,
@@ -65,7 +65,7 @@ void main() {
     });
   });
   group('CodeFindOption operator ', () {
-    test('`==`', () async {
+    test('`==`', () {
       expect(
         const CodeFindOption(pattern: 'a', caseSensitive: true, regex: true) ==
             const CodeFindOption(

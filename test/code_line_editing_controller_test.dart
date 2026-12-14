@@ -610,7 +610,7 @@ void main() {
           controller.selection,
           const CodeLineSelection.collapsed(index: 1, offset: 4),
         );
-        expect(controller.composing, const TextRange(start: -1, end: -1));
+        expect(controller.composing, TextRange.empty);
         // Edit line index 2
         controller.selection = const CodeLineSelection.collapsed(
           index: 2,
@@ -2872,7 +2872,7 @@ void main() {
         );
         // cursor at begin
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  abc')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  abc')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 2),
@@ -2883,7 +2883,7 @@ void main() {
           offset: controller.codeLines.first.length,
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  abc ')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  abc ')]));
         expect(
           controller.selection,
           CodeLineSelection.collapsed(
@@ -2897,7 +2897,7 @@ void main() {
           offset: 3,
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  a bc ')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  a bc ')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 4),
@@ -2908,7 +2908,7 @@ void main() {
           range: const CodeLineRange(index: 0, start: 0, end: 1),
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  bc')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  bc')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 2),
@@ -2919,7 +2919,7 @@ void main() {
           range: const CodeLineRange(index: 0, start: 1, end: 2),
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('a c')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('a c')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 2),
@@ -2930,7 +2930,7 @@ void main() {
           range: const CodeLineRange(index: 0, start: 2, end: 3),
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('ab  ')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('ab  ')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 4),
@@ -2950,7 +2950,7 @@ void main() {
         controller.codeLines = CodeLines.of(const [CodeLine(' abc')]);
         controller.selection = const CodeLineSelection.zero();
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('   abc')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('   abc')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 2),
@@ -2962,7 +2962,7 @@ void main() {
           offset: 1,
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  abc')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  abc')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 2),
@@ -2976,7 +2976,7 @@ void main() {
           extentOffset: 1,
         );
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  abc')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  abc')]));
         expect(
           controller.selection,
           const CodeLineSelection.collapsed(index: 0, offset: 2),
@@ -2985,7 +2985,7 @@ void main() {
         controller.codeLines = CodeLines.of(const [CodeLine(' abc')]);
         controller.selectAll();
         controller.applyIndent();
-        expect(controller.codeLines, CodeLines.of([const CodeLine('  abc')]));
+        expect(controller.codeLines, CodeLines.of(const [CodeLine('  abc')]));
         expect(
           controller.selection,
           const CodeLineSelection(
@@ -3328,9 +3328,9 @@ void main() {
               CodeLine('${controller.options.indent}bar'),
             ]),
             CodeLine('${controller.options.indent}}'),
-            CodeLine('${controller.options.indent}{', [
-              const CodeLine('foo'),
-              const CodeLine('bar'),
+            CodeLine('${controller.options.indent}{', const [
+              CodeLine('foo'),
+              CodeLine('bar'),
             ]),
             const CodeLine('}'),
           ]),
@@ -4642,7 +4642,7 @@ void main() {
         controller.replaceAll('123456789', '\n');
         expect(
           controller.codeLines,
-          CodeLines.of(const [CodeLine('f'), CodeLine(''), CodeLine('')]),
+          CodeLines.of(const [CodeLine('f'), CodeLine.empty, CodeLine.empty]),
         );
         expect(
           controller.selection,
@@ -4703,14 +4703,14 @@ void main() {
         expect(
           controller.codeLines,
           CodeLines.of(const [
-            CodeLine(''),
-            CodeLine(''),
-            CodeLine(''),
+            CodeLine.empty,
+            CodeLine.empty,
+            CodeLine.empty,
             CodeLine('zzzc'),
             CodeLine('foo'),
-            CodeLine(''),
-            CodeLine(''),
-            CodeLine(''),
+            CodeLine.empty,
+            CodeLine.empty,
+            CodeLine.empty,
             CodeLine('zzzr'),
           ]),
         );

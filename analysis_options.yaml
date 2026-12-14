@@ -33,6 +33,10 @@ analyzer:
     unawaited_futures: error
     avoid_print: error
     todo: ignore
+    # Pervasive in test setup; converting to cascades hurts readability.
+    cascade_invocations: ignore
+    # Setter-only render/controller APIs are intentional (e.g. textAsync).
+    avoid_setters_without_getters: ignore
     public_member_api_docs: ignore
     diagnostic_describe_all_properties: ignore
     always_put_control_body_on_new_line: ignore

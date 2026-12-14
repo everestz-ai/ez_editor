@@ -108,23 +108,24 @@ class _RawScrollbarState extends RawScrollbarState<_RawScrollbar> {
   @override
   void handleThumbPressUpdate(Offset localPosition) {
     if (getScrollbarDirection() == Axis.vertical) {
-      widget.physics.setScrollPosition(
-        downOffset! +
-            scrollbarPainter.getTrackToScroll(
-              localPosition.dy - downPosition!.dy,
-            ),
-      );
+      widget.physics.scrollPosition =
+          downOffset! +
+          scrollbarPainter.getTrackToScroll(
+            localPosition.dy - downPosition!.dy,
+          );
     }
     super.handleThumbPressUpdate(localPosition);
   }
 }
 
+// _ScrollPhysics carries mutable per-gesture state in _position, set by the
+// scrollbar drag handling below, so it cannot be immutable like ScrollPhysics.
 // ignore: must_be_immutable
 class _ScrollPhysics extends ScrollPhysics {
   double? _position;
 
-  void setScrollPosition(double position) {
-    _position = position;
+  set scrollPosition(double value) {
+    _position = value;
   }
 
   @override

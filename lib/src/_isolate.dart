@@ -40,33 +40,35 @@ class _IsolateTasker<Req, Res> {
       return;
     }
     _running = true;
-    _worker
-        .compute(req)
-        .then(
-          (result) {
-            if (!_closed) {
-              callback(result);
+    unawaited(
+      _worker
+          .compute(req)
+          .then(
+            (result) {
+              if (!_closed) {
+                callback(result);
+              }
+            },
+            onError: (Object error, StackTrace stack) {
+              FlutterError.reportError(
+                FlutterErrorDetails(
+                  exception: error,
+                  stack: stack,
+                  library: 're_editor',
+                  context: ErrorDescription('while running $name'),
+                ),
+              );
+            },
+          )
+          .whenComplete(() {
+            _running = false;
+            final waiting = _waiting;
+            _waiting = null;
+            if (waiting != null) {
+              run(waiting.req, waiting.callback);
             }
-          },
-          onError: (Object error, StackTrace stack) {
-            FlutterError.reportError(
-              FlutterErrorDetails(
-                exception: error,
-                stack: stack,
-                library: 're_editor',
-                context: ErrorDescription('while running $name'),
-              ),
-            );
-          },
-        )
-        .whenComplete(() {
-          _running = false;
-          final waiting = _waiting;
-          _waiting = null;
-          if (waiting != null) {
-            run(waiting.req, waiting.callback);
-          }
-        });
+          }),
+    );
   }
 
   /// Drops the waiting request and any result still to come. The shared

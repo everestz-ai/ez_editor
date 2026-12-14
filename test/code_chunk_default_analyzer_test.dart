@@ -9,14 +9,14 @@ void main() {
   group('DefaultCodeChunkAnalyzer.parse()', () {
     test('A single code line with empty content', () {
       {
-        final codeLines = CodeLines.of([CodeLine.empty]);
-        expect(analyzer.parse(codeLines), const []);
+        final codeLines = CodeLines.of(const [CodeLine.empty]);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
     });
     test('A single code line without quota', () {
       {
         final codeLines = CodeLines.of(const [CodeLine('abc')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('(')]);
@@ -104,61 +104,61 @@ void main() {
     test('A single code line with quotas', () {
       {
         final codeLines = CodeLines.of(const [CodeLine('"')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine("'")]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine(r'\"\"')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine(r"\'\'")]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"abc"')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine("'abc'")]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"\'abc\'"')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"("')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine("'('")]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"()[]{}"')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [
           CodeLine("'()[]{}'"),
         ]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [
           CodeLine('"\'()[]{}\'"'),
         ]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [
           CodeLine('\\"\'()[]{}\'\\"'),
         ]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('""(')]);
@@ -197,19 +197,19 @@ void main() {
     test('A single code line with unbalanced quotas', () {
       {
         final codeLines = CodeLines.of(const [CodeLine("'(")]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"(')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine("'('')")]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"\'()[]{}')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('"\'()"[]')]);
@@ -227,7 +227,7 @@ void main() {
       }
       {
         final codeLines = CodeLines.of(const [CodeLine(r'\"()"[]')]);
-        expect(analyzer.parse(codeLines), const []);
+        expect(analyzer.parse(codeLines), const <CodeChunkSymbol>[]);
       }
     });
 
@@ -374,15 +374,15 @@ void main() {
     test('A single code line', () {
       {
         final codeLines = CodeLines.of(const [CodeLine.empty]);
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('abc')]);
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
       {
         final codeLines = CodeLines.of(const [CodeLine('abc(){}[]')]);
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
     });
     test('Multi code lines', () {
@@ -394,7 +394,7 @@ void main() {
           CodeLine.empty,
           CodeLine.empty,
         ]);
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
       {
         final codeLines = CodeLines.of(const [
@@ -404,7 +404,7 @@ void main() {
           CodeLine('abc'),
           CodeLine('abc'),
         ]);
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
       {
         final codeLines = CodeLines.of(const [
@@ -414,7 +414,7 @@ void main() {
           CodeLine('abc(){}[]'),
           CodeLine('abc(){}[]'),
         ]);
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
       {
         final codeLines = CodeLines.of(const [
@@ -512,7 +512,7 @@ void main() {
         final codeLines = File(
           join('test', 'data', 'json_flatted.json'),
         ).readAsStringSync().codeLines;
-        expect(analyzer.run(codeLines), const []);
+        expect(analyzer.run(codeLines), const <CodeChunk>[]);
       }
     });
   });

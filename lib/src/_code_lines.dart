@@ -1,5 +1,8 @@
 part of 'ez_editor.dart';
 
+// Caches the folded line count in _lineCount, refreshed whenever the segment
+// is mutated through length/add/[]=, so this subclass is mutable by design.
+// ignore: must_be_immutable
 class _CodeLineSegmentQuckLineCount extends CodeLineSegment {
   new({
     required super.codeLines,

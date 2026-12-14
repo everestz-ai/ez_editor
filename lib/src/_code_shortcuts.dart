@@ -134,7 +134,7 @@ class _CodeShortcutActions extends StatelessWidget {
       actions.editingController.cut();
     },
     CodeShortcutCopyIntent: (intent, actions) {
-      actions.editingController.copy();
+      unawaited(actions.editingController.copy());
     },
     CodeShortcutPasteIntent: (intent, actions) {
       actions.editingController.paste();

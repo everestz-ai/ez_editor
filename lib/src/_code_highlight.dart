@@ -163,17 +163,18 @@ class _CodeHighlighter extends ValueNotifier<List<_HighlightResult>> {
     if (className == null) {
       return null;
     }
+    var remaining = className;
     while (true) {
-      final style = _theme?.theme[className];
+      final style = _theme?.theme[remaining];
       if (style != null) {
         return style;
       }
-      final pieceIndex = className!.indexOf('-');
+      final pieceIndex = remaining.indexOf('-');
       if (pieceIndex < 0) {
         break;
       }
-      className = className.substring(pieceIndex + 1);
-      if (className.isEmpty) {
+      remaining = remaining.substring(pieceIndex + 1);
+      if (remaining.isEmpty) {
         break;
       }
     }
@@ -318,9 +319,7 @@ class _CodeHighlightEngine {
   static List<_HighlightResult> _run(_HighlightPayload payload) {
     final highlight = _compiled.putIfAbsent(payload.grammar, () {
       final highlight = Highlight()..registerLanguages(payload.languages);
-      for (final plugin in payload.plugins) {
-        highlight.addPlugin(plugin);
-      }
+      payload.plugins.forEach(highlight.addPlugin);
       return highlight;
     });
     final codeLines = payload.codes;

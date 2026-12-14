@@ -226,8 +226,8 @@ class _CodeAutocompleteState extends State<_CodeAutocomplete> {
       },
     );
     Overlay.of(context, rootOverlay: true).insert(_overlayEntry!);
-    _navigateAction.setEnabled(true);
-    _selectAction.setEnabled(true);
+    _navigateAction.enabled = true;
+    _selectAction.enabled = true;
   }
 
   void dismiss() {
@@ -235,8 +235,8 @@ class _CodeAutocompleteState extends State<_CodeAutocomplete> {
     _onAutocomplete = null;
     _overlayEntry?.remove();
     _overlayEntry = null;
-    _navigateAction.setEnabled(false);
-    _selectAction.setEnabled(false);
+    _navigateAction.enabled = false;
+    _selectAction.enabled = false;
   }
 
   Widget _buildWidget(
@@ -288,8 +288,8 @@ class _CodeAutocompleteAction<T extends Intent> extends CallbackAction<T> {
 
   bool _isEnabled = false;
 
-  void setEnabled(bool enabled) {
-    _isEnabled = enabled;
+  set enabled(bool value) {
+    _isEnabled = value;
   }
 
   @override

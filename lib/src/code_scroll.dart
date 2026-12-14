@@ -30,7 +30,7 @@ class CodeScrollController {
     _render?.makePositionVisible(position);
   }
 
-  void bindEditor(GlobalKey key) {
+  set editorKey(GlobalKey key) {
     _editorKey = key;
   }
 

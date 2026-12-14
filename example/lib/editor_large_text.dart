@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ez_editor/ez_editor.dart';
 import 'package:ez_editor_example/find.dart';
 import 'package:ez_editor_example/menu.dart';
@@ -16,9 +18,11 @@ class _LargeTextEditorState extends State<LargeTextEditor> {
 
   @override
   void initState() {
-    rootBundle.loadString('assets/large.txt').then((value) {
-      _controller.text = value;
-    });
+    unawaited(
+      rootBundle.loadString('assets/large.txt').then((value) {
+        _controller.text = value;
+      }),
+    );
     super.initState();
   }
 

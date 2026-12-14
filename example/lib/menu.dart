@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ez_editor/ez_editor.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,7 +43,7 @@ class ContextMenuControllerImpl implements SelectionToolbarController {
         ContextMenuItemWidget(
           text: 'Copy',
           onTap: () {
-            controller.copy();
+            unawaited(controller.copy());
           },
         ),
         ContextMenuItemWidget(

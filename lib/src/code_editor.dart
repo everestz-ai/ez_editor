@@ -19,9 +19,15 @@ class CodeEditorStyle {
     this.cursorLineColor,
     this.chunkIndicatorColor,
     this.codeTheme,
-  }) : assert(fontSize == null || fontSize > 0),
-       assert(fontHeight == null || fontHeight >= 1.0),
-       assert(cursorWidth == null || cursorWidth > 0);
+  }) : assert(fontSize == null || fontSize > 0, 'fontSize must be positive'),
+       assert(
+         fontHeight == null || fontHeight >= 1.0,
+         'fontHeight must be at least 1.0',
+       ),
+       assert(
+         cursorWidth == null || cursorWidth > 0,
+         'cursorWidth must be positive',
+       );
 
   /// The size of fonts (in logical pixels) to use when painting the text.
   ///
@@ -244,6 +250,7 @@ class CodeEditor extends StatefulWidget {
   }) : assert(
          indicatorBuilder != null ||
              (indicatorBuilder == null && leadingDivider == null),
+         'leadingDivider requires indicatorBuilder',
        );
 
   /// Spawns the isolates editors share for highlighting, folding and finding,
@@ -429,13 +436,13 @@ class _CodeEditorState extends State<CodeEditor> {
       readOnly: widget.readOnly ?? false,
       autocompleteSymbols: widget.autocompleteSymbols ?? true,
     );
-    _inputController.bindEditor(_editorKey);
+    _inputController.editorKey = _editorKey;
 
     _findController =
         widget.findController ?? CodeFindController(_editingController);
     _findController.addListener(_updateWidget);
     _scrollController = widget.scrollController ?? CodeScrollController();
-    _scrollController.bindEditor(_editorKey);
+    _scrollController.editorKey = _editorKey;
     _chunkController = CodeChunkController(
       _editingController,
       widget.chunkAnalyzer ?? const DefaultCodeChunkAnalyzer(),
@@ -538,7 +545,7 @@ class _CodeEditorState extends State<CodeEditor> {
         _scrollController.dispose();
       }
       _scrollController = widget.scrollController ?? CodeScrollController();
-      _scrollController.bindEditor(_editorKey);
+      _scrollController.editorKey = _editorKey;
     }
     if (oldWidget.chunkAnalyzer != widget.chunkAnalyzer ||
         oldWidget.controller != widget.controller) {

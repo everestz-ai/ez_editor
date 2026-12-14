@@ -2,11 +2,12 @@ part of 'ez_editor.dart';
 
 const int _kCodeLineSegamentDefaultSize = 256;
 
+@immutable
 class CodeLines {
   const new(this.segments);
 
   factory empty() {
-    return CodeLines.of([]);
+    return CodeLines.of(const []);
   }
 
   factory fromText(String text) {
@@ -29,6 +30,8 @@ class CodeLines {
     var count = 0;
     for (var i = 0; i < elements.length; i++) {
       if (count == 0) {
+        // The new segment is filled by add() below, so its list cannot be const.
+        // ignore: prefer_const_literals_to_create_immutables
         segments.add(CodeLineSegment.of(codeLines: []));
       }
       segments.last.add(elements.elementAt(i));
@@ -48,7 +51,7 @@ class CodeLines {
 
   int get length => segments.fold(
     0,
-    (previousValue, element) => previousValue += element.length,
+    (previousValue, element) => previousValue + element.length,
   );
 
   bool get isEmpty => segments.isEmpty || length == 0;
@@ -57,7 +60,7 @@ class CodeLines {
 
   int get lineCount => segments.fold(
     0,
-    (previousValue, element) => previousValue += element.lineCount,
+    (previousValue, element) => previousValue + element.lineCount,
   );
 
   CodeLine operator [](int index) {
@@ -120,6 +123,8 @@ class CodeLines {
     }
     for (var i = 0; i < iterable.length; i++) {
       if (count == 0) {
+        // The new segment is filled by add() below, so its list cannot be const.
+        // ignore: prefer_const_literals_to_create_immutables
         segments.add(CodeLineSegment.of(codeLines: []));
       }
       segments.last.add(iterable.elementAt(i));
@@ -294,14 +299,15 @@ class CodeLines {
     if (lineIndex < 0) {
       return const CodeLineIndex(-1, -1);
     }
+    var remainingLineIndex = lineIndex;
     // Find the segment first
     var segmentIndex = -1;
     var lineCount = 0;
     for (var i = 0, start = 0; i < segments.length; i++) {
       final end = start + segments[i].lineCount;
-      if (lineIndex >= start && lineIndex < end) {
+      if (remainingLineIndex >= start && remainingLineIndex < end) {
         segmentIndex = i;
-        lineIndex -= start;
+        remainingLineIndex -= start;
         break;
       }
       start = end;
@@ -316,7 +322,7 @@ class CodeLines {
     var start = 0;
     for (var i = 0; i < codeLines.length; i++) {
       final end = start + codeLines[i].lineCount;
-      if (lineIndex >= start && lineIndex < end) {
+      if (remainingLineIndex >= start && remainingLineIndex < end) {
         index = i;
         start++;
         break;
@@ -331,7 +337,7 @@ class CodeLines {
     final chunks = codeLines[index].chunks;
     for (var i = 0; i < chunks.length; i++) {
       final end = start + chunks[i].lineCount;
-      if (lineIndex >= start && lineIndex < end) {
+      if (remainingLineIndex >= start && remainingLineIndex < end) {
         chunkIndex = i;
         break;
       }
@@ -365,6 +371,7 @@ class CodeLines {
   }
 }
 
+@immutable
 class CodeLineSegment with ListMixin<CodeLine> {
   const new({required this.codeLines, this.dirty = false});
 
@@ -381,7 +388,7 @@ class CodeLineSegment with ListMixin<CodeLine> {
 
   int get lineCount => codeLines.fold(
     0,
-    (previousValue, element) => previousValue += element.lineCount,
+    (previousValue, element) => previousValue + element.lineCount,
   );
 
   @override

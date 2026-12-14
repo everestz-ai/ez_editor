@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CodeFindValue constructor ', () {
-    test('`empty`', () async {
+    test('`empty`', () {
       const value = CodeFindValue.empty();
       expect(
         value.option,
@@ -14,13 +14,13 @@ void main() {
     });
   });
   group('CodeFindValue method ', () {
-    test('`copyWith`', () async {
+    test('`copyWith`', () {
       const value = CodeFindValue.empty();
       {
         final newValue = value.copyWith(
           result: CodeFindResult(
             index: 0,
-            matches: [],
+            matches: const [],
             option: value.option,
             codeLines: const CodeLines([]),
             dirty: false,
@@ -30,7 +30,7 @@ void main() {
           newValue.result,
           CodeFindResult(
             index: 0,
-            matches: [],
+            matches: const [],
             option: value.option,
             codeLines: const CodeLines([]),
             dirty: false,
@@ -67,7 +67,7 @@ void main() {
     });
   });
   group('CodeFindValue operator ', () {
-    test('`==`', () async {
+    test('`==`', () {
       expect(
         const CodeFindValue(
               option: CodeFindOption(

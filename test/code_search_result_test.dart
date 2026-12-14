@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   group('CodeFindResult getter ', () {
-    test('`previous & next & current`', () async {
+    test('`previous & next & current`', () {
       const result = CodeFindResult(
         index: 0,
         matches: [
@@ -103,7 +103,7 @@ void main() {
   });
 
   group('CodeFindResult method ', () {
-    test('`copyWith`', () async {
+    test('`copyWith`', () {
       const result = CodeFindResult(
         index: 0,
         matches: [
@@ -218,7 +218,7 @@ void main() {
         ),
       );
       expect(
-        result.copyWith(codeLines: CodeLines.of([const CodeLine('abc')])),
+        result.copyWith(codeLines: CodeLines.of(const [CodeLine('abc')])),
         CodeFindResult(
           index: 0,
           matches: const [
@@ -246,7 +246,7 @@ void main() {
             caseSensitive: false,
             regex: false,
           ),
-          codeLines: CodeLines.of([const CodeLine('abc')]),
+          codeLines: CodeLines.of(const [CodeLine('abc')]),
           dirty: false,
         ),
       );
@@ -287,7 +287,7 @@ void main() {
   });
 
   group('CodeFindResult operator ', () {
-    test('`==`', () async {
+    test('`==`', () {
       expect(
         CodeFindResult(
               index: 0,
@@ -316,7 +316,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ) ==
             CodeFindResult(
@@ -346,7 +346,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ),
         true,
@@ -379,7 +379,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ) ==
             CodeFindResult(
@@ -409,7 +409,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ),
         false,
@@ -436,7 +436,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ) ==
             CodeFindResult(
@@ -466,7 +466,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ),
         false,
@@ -499,7 +499,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ) ==
             CodeFindResult(
@@ -529,7 +529,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ),
         false,
@@ -562,7 +562,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('a')]),
+              codeLines: CodeLines.of(const [CodeLine('a')]),
               dirty: true,
             ) ==
             CodeFindResult(
@@ -592,7 +592,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ),
         false,
@@ -625,7 +625,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: true,
             ) ==
             CodeFindResult(
@@ -655,7 +655,7 @@ void main() {
                 caseSensitive: false,
                 regex: false,
               ),
-              codeLines: CodeLines.of([const CodeLine('abc')]),
+              codeLines: CodeLines.of(const [CodeLine('abc')]),
               dirty: false,
             ),
         false,

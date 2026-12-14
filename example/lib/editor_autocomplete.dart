@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:ez_editor/ez_editor.dart';
@@ -60,9 +61,11 @@ class _AutoCompleteEditorState extends State<AutoCompleteEditor> {
 
   @override
   void initState() {
-    rootBundle.loadString('assets/code.dart').then((value) {
-      _controller.text = value;
-    });
+    unawaited(
+      rootBundle.loadString('assets/code.dart').then((value) {
+        _controller.text = value;
+      }),
+    );
     super.initState();
   }
 
@@ -126,10 +129,7 @@ class _AutoCompleteEditorState extends State<AutoCompleteEditor> {
 
 class _DefaultCodeAutocompleteListView extends StatefulWidget
     implements PreferredSizeWidget {
-  const new({
-    required this.notifier,
-    required this.onSelected,
-  });
+  const new({required this.notifier, required this.onSelected});
 
   static const double kItemHeight = 26;
 

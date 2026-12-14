@@ -164,6 +164,7 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
   }
 }
 
+@immutable
 class CodeChunk {
   const new(this.index, this.end);
 
@@ -319,6 +320,7 @@ class DefaultCodeChunkAnalyzer implements CodeChunkAnalyzer {
   }
 }
 
+@immutable
 class CodeChunkSymbol {
   const new(this.value, this.index);
 

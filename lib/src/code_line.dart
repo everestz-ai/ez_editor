@@ -219,10 +219,10 @@ abstract class CodeLineEditingController
   /// Move the cursor to the end of document.
   void moveCursorToPageEnd();
 
-  /// TODO
+  /// Move the cursor one page up.
   void moveCursorToPageUp();
 
-  /// TODO
+  /// Move the cursor one page down.
   void moveCursorToPageDown();
 
   /// Move the cursor to the start of the word.
@@ -389,6 +389,7 @@ class CodeLineEditingControllerDelegate
   }
 }
 
+@immutable
 class CodeLine {
   const new(this.text, [this.chunks = const []]);
 
@@ -438,14 +439,15 @@ class CodeLine {
   }
 
   String substring(int start, [int? end]) {
-    if (end != null) {
-      if (end < start) {
-        end = start;
-      } else if (end > length) {
-        end = length;
+    var clampedEnd = end;
+    if (clampedEnd != null) {
+      if (clampedEnd < start) {
+        clampedEnd = start;
+      } else if (clampedEnd > length) {
+        clampedEnd = length;
       }
     }
-    return start >= length ? '' : text.substring(start, end);
+    return start >= length ? '' : text.substring(start, clampedEnd);
   }
 
   String takeCharacter(int count) {
@@ -495,6 +497,7 @@ class CodeLine {
 }
 
 /// The current codes, selection, and composing state for editing a run of text.
+@immutable
 class CodeLineEditingValue {
   /// Creates information for editing a run of codes.
   ///
@@ -579,6 +582,7 @@ class CodeLineEditingValue {
 }
 
 /// A range of code lines that represents a selection.
+@immutable
 class CodeLineSelection {
   /// Creates a code selection.
   const new({
@@ -825,6 +829,7 @@ class CodeLineSelection {
 /// to the position between `offset - 1` and `offset` characters of the string,
 /// and the [affinity] is used to describe which character this position affiliates
 /// with.
+@immutable
 class CodeLinePosition extends TextPosition {
   /// Creates an object representing a particular position in a code.
   const new({
@@ -895,6 +900,7 @@ class CodeLinePosition extends TextPosition {
 }
 
 /// A range of code that represents a selection.
+@immutable
 class CodeLineRange extends TextRange {
   /// Creates a code range.
   const new({
@@ -951,6 +957,7 @@ class CodeLineRange extends TextRange {
 }
 
 /// Some options of the code lines.
+@immutable
 class CodeLineOptions {
   const new({
     this.lineBreak = TextLineBreak.lf,
@@ -990,6 +997,7 @@ class CodeLineOptions {
   String get indent => ' ' * indentSize;
 }
 
+@immutable
 class CodeLineIndex {
   const new(this.index, this.chunkIndex);
 
@@ -1013,6 +1021,7 @@ class CodeLineIndex {
   String toString() => 'CodeLineIndex(index: $index chunkIndex: $chunkIndex)';
 }
 
+@immutable
 class CodeLineRenderParagraph {
   const new({
     required this.index,
@@ -1129,9 +1138,9 @@ extension CodeLineExtension on String {
     return CodeLines.of(textLines.map(CodeLine.new));
   }
 
-  Future<CodeLines> get codeLinesAsync async {
+  Future<CodeLines> get codeLinesAsync {
     if (isEmpty) {
-      return _kInitialCodeLines;
+      return Future<CodeLines>.syncValue(_kInitialCodeLines);
     }
     return compute<String, CodeLines>((message) => message.codeLines, this);
   }

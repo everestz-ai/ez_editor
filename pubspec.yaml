@@ -1,6 +1,6 @@
 name: ez_editor
 description: A lightweight text and code editor widget for Flutter, with syntax highlighting, a diff view, and per-line widgets.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/everestz-ai/ez_editor
 
 topics:

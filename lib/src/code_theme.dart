@@ -1,12 +1,15 @@
 part of 'ez_editor.dart';
 
-/// The code syntax highlighting theme. We use Re-Highlight as the syntax highlighting rule.
-/// Re-Highlight provides some built-in syntax highlighting rules for dozens of programming languages,
+/// The code syntax highlighting theme. We use Re-Highlight as the syntax
+/// highlighting rule.
+/// Re-Highlight provides some built-in syntax highlighting rules for dozens of
+/// programming languages,
 /// and many theme styles.
 ///
 /// Please see [Re-Highlight](https://reqable/re-highlight).
 @immutable
 class CodeHighlightTheme {
+  /// Creates a code highlight theme.
   const new({
     required this.language,
     required this.languages,
@@ -59,6 +62,7 @@ typedef CodeHighlightToken = ({String text, String? scope});
 /// The issue see https://github.com/dart-lang/sdk/issues/48425
 @immutable
 class CodeHighlightThemeMode {
+  /// Creates a code highlight theme mode.
   const new({
     required this.mode,
     this.maxSize = 4 * 1024 * 1024,
@@ -74,7 +78,8 @@ class CodeHighlightThemeMode {
   /// The default value is 4MB.
   final int maxSize;
 
-  /// If the text length of a line is higher than this value, syntax highlighting
+  /// If the text length of a line is higher than this value, syntax
+  /// highlighting
   /// will not be performed.
   ///
   /// The default value is 1MB.
@@ -95,6 +100,8 @@ class CodeHighlightThemeMode {
   }
 }
 
+/// A code highlight theme mode extension.
 extension CodeHighlightThemeModeExtension on Mode {
+  /// The highlight theme mode represented by this mode.
   CodeHighlightThemeMode get themeMode => CodeHighlightThemeMode(mode: this);
 }

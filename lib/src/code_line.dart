@@ -1,5 +1,6 @@
 part of 'ez_editor.dart';
 
+/// Builds a text span for a code line.
 typedef CodeLineSpanBuilder = TextSpan Function({
   required BuildContext context,
   required int index,
@@ -11,19 +12,24 @@ typedef CodeLineSpanBuilder = TextSpan Function({
 /// A controller for an editor field.
 ///
 /// Whenever the user modifies a editor field with an associated
-/// [CodeLineEditingController], the editor field updates [value] and the controller
-/// notifies its listeners. Listeners can then read the [codeLines] and [selection]
+/// [CodeLineEditingController], the editor field updates [value] and the
+/// controller
+/// notifies its listeners. Listeners can then read the [codeLines] and
+/// [selection]
 /// properties to learn what the user has typed or how the selection has been
 /// updated.
 ///
-/// Similarly, if you modify the [codeLines] or [selection] properties, the editor
+/// Similarly, if you modify the [codeLines] or [selection] properties, the
+/// editor
 /// field will be notified and will update itself appropriately.
 ///
-/// A [CodeLineEditingController] can also be used to provide an initial value for a
+/// A [CodeLineEditingController] can also be used to provide an initial value
+/// for a
 /// editor field. If you build a editor field with a controller that already has
 /// [codeLines], the editor field will use that text as its initial value.
 ///
-/// The [value] (as well as [codeLines] and [selection]) of this controller can be
+/// The [value] (as well as [codeLines] and [selection]) of this controller can
+/// be
 /// updated from within a listener added to this controller. Be aware of
 /// infinite loops since the listener will also be notified of the changes made
 /// from within itself. Modifying the composing region from within a listener
@@ -32,22 +38,26 @@ typedef CodeLineSpanBuilder = TextSpan Function({
 /// modified programmatically, creating an infinite loop of communications
 /// between the framework and the input method.
 ///
-/// If both the [codeLines] or [selection] properties need to be changed, set the
+/// If both the [codeLines] or [selection] properties need to be changed, set
+/// the
 /// controller's [value] instead.
 ///
-/// Remember to [dispose] of the [CodeLineEditingController] when it is no longer
+/// Remember to [dispose] of the [CodeLineEditingController] when it is no
+/// longer
 /// needed. This will ensure we discard any resources used by the object.
 ///
 abstract class CodeLineEditingController
     extends ValueNotifier<CodeLineEditingValue> {
   /// Creates a controller for an editor field.
   ///
-  /// This constructor treats an empty [codeLines] argument as if it were the empty
+  /// This constructor treats an empty [codeLines] argument as if it were the
+  /// empty
   /// string.
   ///
   /// Use [options] to define the linebreak and indent.
   ///
-  /// Also, you can use [spanBuilder] to customize and override the code line style.
+  /// Also, you can use [spanBuilder] to customize and override the code line
+  /// style.
   ///
   factory({
     CodeLines codeLines = _kInitialCodeLines,
@@ -65,7 +75,8 @@ abstract class CodeLineEditingController
     CodeLineOptions options = const CodeLineOptions(),
   ]) => _CodeLineEditingControllerImpl.fromText(text, options);
 
-  /// Creates a controller for a given file path. The file content will read async.
+  /// Creates a controller for a given file path. The file content will read
+  /// async.
   factory fromTextAsync(
     String? text, [
     CodeLineOptions options = const CodeLineOptions(),
@@ -73,7 +84,8 @@ abstract class CodeLineEditingController
 
   /// Set the current editor codes.
   ///
-  /// Setting this will notify all the listeners of this [CodeLineEditingController]
+  /// Setting this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this value should only be set between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
@@ -81,14 +93,16 @@ abstract class CodeLineEditingController
 
   /// Set the current editor code selections.
   ///
-  /// Setting this will notify all the listeners of this [CodeLineEditingController]
+  /// Setting this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this value should only be set between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
   ///
   /// This property can be set from a listener added to this
   /// [CodeLineEditingController]; however, one should not also set [codeLines]
-  /// in a separate statement. To change both the [codeLines] and the [selection]
+  /// in a separate statement. To change both the [codeLines] and the
+  /// [selection]
   /// change the controller's [value].
   ///
   /// If the new selection is of non-zero length, or is outside the composing
@@ -97,7 +111,8 @@ abstract class CodeLineEditingController
 
   /// Set the current editor code composing.
   ///
-  /// Setting this will notify all the listeners of this [CodeLineEditingController]
+  /// Setting this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this value should only be set between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
@@ -161,7 +176,8 @@ abstract class CodeLineEditingController
 
   /// Set the current editor text.
   ///
-  /// Setting this will notify all the listeners of this [CodeLineEditingController]
+  /// Setting this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this value should only be set between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
@@ -169,7 +185,8 @@ abstract class CodeLineEditingController
 
   /// Set the current editor text async.
   ///
-  /// Setting this will notify all the listeners of this [CodeLineEditingController]
+  /// Setting this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this value should only be set between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
@@ -180,7 +197,8 @@ abstract class CodeLineEditingController
 
   /// Set the current editor value.
   ///
-  /// Setting this will notify all the listeners of this [CodeLineEditingController]
+  /// Setting this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this value should only be set between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
@@ -263,17 +281,20 @@ abstract class CodeLineEditingController
 
   /// Delete the selected codes.
   ///
-  /// Note that this operation will have no effect if the selection is collapsed.
+  /// Note that this operation will have no effect if the selection is
+  /// collapsed.
   void deleteSelection();
 
-  /// If the selection is currently collapsed, the character behind the cursor will be deleted.
+  /// If the selection is currently collapsed, the character behind the cursor
+  /// will be deleted.
   /// Otherwise, will delete the selection, same as [deleteSelection].
   ///
   /// Note that if the cursor is between closing symbols, such as braces,
   /// the left and right brace will be deleted together.
   void deleteBackward();
 
-  /// If the selection is currently collapsed, the character in front of the cursor will be deleted.
+  /// If the selection is currently collapsed, the character in front of the
+  /// cursor will be deleted.
   /// Otherwise, will delete the selection, same as [deleteSelection].
   ///
   /// Note that if the cursor is between closing symbols, such as braces,
@@ -327,7 +348,8 @@ abstract class CodeLineEditingController
   /// Calling this function indicates that the user is done composing that
   /// region.
   ///
-  /// Calling this will notify all the listeners of this [CodeLineEditingController]
+  /// Calling this will notify all the listeners of this
+  /// [CodeLineEditingController]
   /// that they need to update (it calls [notifyListeners]). For this reason,
   /// this method should only be called between frames, e.g. in response to user
   /// actions, not during the build, layout, or paint phases.
@@ -382,6 +404,7 @@ abstract class CodeLineEditingController
 /// We can override some default behaviors of the controller.
 class CodeLineEditingControllerDelegate
     extends _CodeLineEditingControllerDelegate {
+  /// Creates a code line editing controller delegate.
   new({
     required CodeLineEditingController delegate,
   }) {
@@ -389,13 +412,19 @@ class CodeLineEditingControllerDelegate
   }
 }
 
+/// A line of code, optionally containing nested chunks.
 @immutable
 class CodeLine {
+  /// Creates a code line.
   const new(this.text, [this.chunks = const []]);
 
+  /// An empty code line.
   static const CodeLine empty = CodeLine('');
 
+  /// The text content of this line.
   final String text;
+
+  /// The nested chunks within this line.
   final List<CodeLine> chunks;
 
   @override
@@ -411,12 +440,16 @@ class CodeLine {
   @override
   int get hashCode => Object.hash(text, chunks);
 
+  /// The length of the text.
   int get length => text.length;
 
+  /// The number of user-perceived characters in the text.
   int get characterLength => text.characters.length;
 
+  /// Whether this line contains nested chunks.
   bool get chunkParent => chunks.isNotEmpty;
 
+  /// The number of lines.
   int get lineCount {
     var count = 1;
     for (final codeLine in chunks) {
@@ -425,6 +458,7 @@ class CodeLine {
     return count;
   }
 
+  /// The number of characters.
   int get charCount {
     var count = length;
     for (final codeLine in chunks) {
@@ -438,6 +472,7 @@ class CodeLine {
     return text;
   }
 
+  /// Returns a substring of this line.
   String substring(int start, [int? end]) {
     var clampedEnd = end;
     if (clampedEnd != null) {
@@ -450,36 +485,45 @@ class CodeLine {
     return start >= length ? '' : text.substring(start, clampedEnd);
   }
 
+  /// Returns the first characters of this line.
   String takeCharacter(int count) {
     return text.characters.take(count).string;
   }
 
+  /// Returns the last characters of this line.
   String takeLastCharacter(int count) {
     return text.characters.takeLast(count).string;
   }
 
+  /// Returns the character at the given index from the end.
   String takeCharacterAtLastIndex(int index) {
     return text.characters.elementAt(text.characters.length - 1 - index);
   }
 
+  /// Returns the character at the given index.
   String takeCharacterAt(int index) {
     return text.characters.elementAt(index);
   }
 
+  /// Returns the characters after skipping the first [count] characters.
   String skipCharacter(int count) {
     return text.characters.skip(count).string;
   }
 
+  /// Returns the characters after skipping the last [count] characters.
   String skipLastCharacter(int count) {
     return text.characters.skipLast(count).string;
   }
 
+  /// Returns the UTF-16 code unit at the given index.
   int codeUnitAt(int index) => text.codeUnitAt(index);
 
+  /// Creates a copy with the specified fields replaced.
   CodeLine copyWith({String? text, List<CodeLine>? chunks}) {
     return CodeLine(text ?? this.text, chunks ?? this.chunks);
   }
 
+  /// Converts the code lines to a string.
   String asString(int start, TextLineBreak lineBreak) {
     return [
       substring(start),
@@ -487,6 +531,7 @@ class CodeLine {
     ].join(lineBreak.value);
   }
 
+  /// Returns the lines as a flat list.
   List<String> flat() {
     final codeLines = <String>[text];
     for (final child in chunks) {
@@ -512,6 +557,7 @@ class CodeLineEditingValue {
     this.composing = TextRange.empty,
   });
 
+  /// Creates an empty value.
   const new empty() : this(codeLines: _kInitialCodeLines);
 
   /// The current codes being edited.
@@ -547,6 +593,7 @@ class CodeLineEditingValue {
   /// text is not currently being composed.
   final TextRange composing;
 
+  /// Creates a copy with the specified fields replaced.
   CodeLineEditingValue copyWith({
     CodeLines? codeLines,
     CodeLineSelection? selection,
@@ -559,6 +606,7 @@ class CodeLineEditingValue {
     );
   }
 
+  /// Whether this is the initial empty editing value.
   bool get isInitial => codeLines == _kInitialCodeLines;
 
   @override
@@ -577,7 +625,8 @@ class CodeLineEditingValue {
 
   @override
   String toString() {
-    return 'codeLines: $codeLines, selection: $selection, composing: $composing';
+    return 'codeLines: $codeLines, selection: $selection, '
+        'composing: $composing';
   }
 }
 
@@ -740,7 +789,8 @@ class CodeLineSelection {
   /// The offset at which the selection ends.
   int get endOffset => end.offset;
 
-  /// Whether this range is empty (but still potentially placed inside the text).
+  /// Whether this range is empty (but still potentially placed inside the
+  /// text).
   bool get isCollapsed => isSameLine && baseOffset == extentOffset;
 
   /// Whether this selection is in a same line.
@@ -769,6 +819,7 @@ class CodeLineSelection {
     return startInside && endInside;
   }
 
+  /// Creates a copy with the specified fields replaced.
   CodeLineSelection copyWith({
     int? baseIndex,
     int? extentIndex,
@@ -817,8 +868,10 @@ class CodeLineSelection {
 
   @override
   String toString() {
-    return 'CodeLineSelection(baseIndex: $baseIndex, baseOffset: $baseOffset, baseAffinity: $baseAffinity, '
-        'extentIndex: $extentIndex, extentOffset: $extentOffset, extentAffinity: $extentAffinity)';
+    return 'CodeLineSelection(baseIndex: $baseIndex, '
+        'baseOffset: $baseOffset, baseAffinity: $baseAffinity, '
+        'extentIndex: $extentIndex, extentOffset: $extentOffset, '
+        'extentAffinity: $extentAffinity)';
   }
 }
 
@@ -827,7 +880,8 @@ class CodeLineSelection {
 /// A CodeLinePosition can be used to describe a caret position in between
 /// characters. The [index] points to the line index and the [offset] points
 /// to the position between `offset - 1` and `offset` characters of the string,
-/// and the [affinity] is used to describe which character this position affiliates
+/// and the [affinity] is used to describe which character this position
+/// affiliates
 /// with.
 @immutable
 class CodeLinePosition extends TextPosition {
@@ -845,6 +899,7 @@ class CodeLinePosition extends TextPosition {
   /// Line index in the codes.
   final int index;
 
+  /// Creates a copy with the specified fields replaced.
   CodeLinePosition copyWith({int? index, int? offset, TextAffinity? affinity}) {
     return CodeLinePosition(
       index: index ?? this.index,
@@ -895,7 +950,8 @@ class CodeLinePosition extends TextPosition {
 
   @override
   String toString() {
-    return 'CodeLinePosition(index: $index, offset: $offset, affinity: $affinity)';
+    return 'CodeLinePosition(index: $index, offset: $offset, '
+        'affinity: $affinity)';
   }
 }
 
@@ -959,6 +1015,7 @@ class CodeLineRange extends TextRange {
 /// Some options of the code lines.
 @immutable
 class CodeLineOptions {
+  /// Creates a set of code line options.
   const new({
     this.lineBreak = TextLineBreak.lf,
     this.indentSize = _defaultIndentSize,
@@ -974,6 +1031,7 @@ class CodeLineOptions {
   /// Indent length, default value is 2.
   final int indentSize;
 
+  /// Creates a copy with the specified fields replaced.
   CodeLineOptions copyWith({TextLineBreak? lineBreak, int? indentSize}) {
     return CodeLineOptions(
       lineBreak: lineBreak ?? this.lineBreak,
@@ -994,14 +1052,20 @@ class CodeLineOptions {
         other.indentSize == indentSize;
   }
 
+  /// The indentation string for one level.
   String get indent => ' ' * indentSize;
 }
 
+/// The position of a line within a chunk.
 @immutable
 class CodeLineIndex {
+  /// Creates a code line index.
   const new(this.index, this.chunkIndex);
 
+  /// The zero-based index.
   final int index;
+
+  /// The chunk index.
   final int chunkIndex;
 
   @override
@@ -1021,8 +1085,10 @@ class CodeLineIndex {
   String toString() => 'CodeLineIndex(index: $index chunkIndex: $chunkIndex)';
 }
 
+/// A rendered paragraph for a code line.
 @immutable
 class CodeLineRenderParagraph {
+  /// Creates a code line render paragraph.
   const new({
     required this.index,
     required this.paragraph,
@@ -1034,49 +1100,71 @@ class CodeLineRenderParagraph {
 
   static const double _chunkIndicatorWidth = 15;
 
+  /// The zero-based index.
   final int index;
+
+  /// The laid-out paragraph.
   final IParagraph paragraph;
+
+  /// The offset at which to paint the paragraph.
   final Offset offset;
+
+  /// Whether this line contains nested chunks.
   final bool chunkParent;
+
+  /// Whether this line contains long chunk text.
   final bool chunkLongText;
 
   /// The room left under the line's text for the editor's line widgets.
   final double gap;
 
+  /// The preferred line height of the paragraph.
   double get preferredLineHeight => paragraph.preferredLineHeight;
 
+  /// The top offset of the paragraph.
   double get top => offset.dy;
 
   /// The bottom of the line, under its text and [gap].
   double get bottom => offset.dy + height + gap;
 
+  /// The width of the indicator.
   double get width =>
       paragraph.width + (chunkParent ? _chunkIndicatorWidth : 0);
 
+  /// The height of the paragraph.
   double get height => paragraph.height;
 
+  /// The length of the text.
   int get length => paragraph.length;
 
+  /// Whether the given offset is within this paragraph.
   bool inVerticalRange(Offset coordinate) =>
       coordinate.dy >= top && coordinate.dy < bottom;
 
+  /// Returns the text position closest to the given offset.
   CodeLinePosition getPosition(Offset offset) => CodeLinePosition.from(
     index: index,
     position: paragraph.getPosition(offset),
   );
 
+  /// Returns the word range at the given offset.
   CodeLineRange getWord(Offset offset) =>
       CodeLineRange.from(index: index, range: paragraph.getWord(offset));
 
+  /// Returns the span at the given text position.
   InlineSpan? getSpanForPosition(Offset offset) =>
       paragraph.getSpanForPosition(getPosition(offset));
 
+  /// Returns the text range for the given span.
   TextRange getRangeForSpan(InlineSpan span) => paragraph.getRangeForSpan(span);
 
+  /// Returns the offset for the given text position.
   Offset? getOffset(TextPosition position) => paragraph.getOffset(position);
 
+  /// Returns the rectangles covering the given text range.
   List<Rect> getRangeRects(TextRange range) => paragraph.getRangeRects(range);
 
+  /// Paints the paragraph at the given offset.
   void draw(Canvas canvas, Offset offset) {
     paragraph.draw(canvas, offset);
   }
@@ -1097,6 +1185,7 @@ class CodeLineRenderParagraph {
         other.gap == gap;
   }
 
+  /// Creates a copy with the specified fields replaced.
   CodeLineRenderParagraph copyWith({
     int? index,
     IParagraph? paragraph,
@@ -1116,21 +1205,37 @@ class CodeLineRenderParagraph {
   }
 }
 
-enum TextLineBreak { crlf, cr, lf }
+/// A line break style used when serializing code.
+enum TextLineBreak {
+  /// A carriage return followed by a line feed.
+  crlf,
 
+  /// A carriage return.
+  cr,
+
+  /// A line feed.
+  lf,
+}
+
+/// Convenience methods for text line breaks.
 extension TextLineBreakExtension on TextLineBreak {
+  /// The string value of this line break.
   String get value => const ['\r\n', '\r', '\n'][index];
 }
 
+/// Convenience methods for converting strings to code.
 extension CodeLineExtension on String {
+  /// Whether this string contains multiple lines.
   bool get isMultiline {
     return contains('\n') || contains('\r');
   }
 
+  /// The lines in this string.
   List<String> get textLines {
     return replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
   }
 
+  /// The code lines parsed from this string.
   CodeLines get codeLines {
     if (isEmpty) {
       return _kInitialCodeLines;
@@ -1138,6 +1243,7 @@ extension CodeLineExtension on String {
     return CodeLines.of(textLines.map(CodeLine.new));
   }
 
+  /// Asynchronously parses this string into code lines.
   Future<CodeLines> get codeLinesAsync {
     if (isEmpty) {
       return Future<CodeLines>.syncValue(_kInitialCodeLines);

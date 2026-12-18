@@ -2,18 +2,23 @@ part of 'ez_editor.dart';
 
 const int _kCodeLineSegamentDefaultSize = 256;
 
+/// A collection of code lines stored in segments.
 @immutable
 class CodeLines {
+  /// Creates a collection of code lines.
   const new(this.segments);
 
+  /// Creates an empty value.
   factory empty() {
     return CodeLines.of(const []);
   }
 
+  /// Creates code lines from a string.
   factory fromText(String text) {
     return text.codeLines;
   }
 
+  /// Creates a copy of the given code lines.
   factory from(CodeLines codeLines) {
     final segments = <CodeLineSegment>[];
     for (final segment in codeLines.segments) {
@@ -25,12 +30,14 @@ class CodeLines {
     return CodeLines(segments);
   }
 
+  /// Creates code lines from the given lines.
   factory of(Iterable<CodeLine> elements) {
     final segments = <CodeLineSegment>[];
     var count = 0;
     for (var i = 0; i < elements.length; i++) {
       if (count == 0) {
-        // The new segment is filled by add() below, so its list cannot be const.
+        // The new segment is filled by add() below, so its list cannot be
+        // const.
         // ignore: prefer_const_literals_to_create_immutables
         segments.add(CodeLineSegment.of(codeLines: []));
       }
@@ -43,26 +50,34 @@ class CodeLines {
     return CodeLines(segments);
   }
 
+  /// The line segments in this collection.
   final List<CodeLineSegment> segments;
 
+  /// The first line.
   CodeLine get first => segments.first.first;
 
+  /// The last line.
   CodeLine get last => segments.last.last;
 
+  /// The length of the text.
   int get length => segments.fold(
     0,
     (previousValue, element) => previousValue + element.length,
   );
 
+  /// Whether there are no lines.
   bool get isEmpty => segments.isEmpty || length == 0;
 
+  /// Whether there is at least one line.
   bool get isNotEmpty => !isEmpty;
 
+  /// The number of lines.
   int get lineCount => segments.fold(
     0,
     (previousValue, element) => previousValue + element.lineCount,
   );
 
+  /// The code lines member.
   CodeLine operator [](int index) {
     var offset = 0;
     for (final segment in segments) {
@@ -75,6 +90,7 @@ class CodeLines {
     throw RangeError.range(index, 0, length - 1);
   }
 
+  /// The code lines member.
   void operator []=(int index, CodeLine value) {
     var offset = 0;
     for (var i = 0; i < segments.length; i++) {
@@ -93,6 +109,7 @@ class CodeLines {
     throw RangeError.range(index, 0, length - 1);
   }
 
+  /// Appends a code line.
   void add(CodeLine value) {
     if (isEmpty || segments.last.length >= _kCodeLineSegamentDefaultSize) {
       segments.add(CodeLineSegment.of(codeLines: [value]));
@@ -106,6 +123,7 @@ class CodeLines {
     }
   }
 
+  /// Appends all the given code lines.
   void addAll(Iterable<CodeLine> iterable) {
     if (isEmpty) {
       segments.addAll(CodeLines.of(iterable).segments);
@@ -123,7 +141,8 @@ class CodeLines {
     }
     for (var i = 0; i < iterable.length; i++) {
       if (count == 0) {
-        // The new segment is filled by add() below, so its list cannot be const.
+        // The new segment is filled by add() below, so its list cannot be
+        // const.
         // ignore: prefer_const_literals_to_create_immutables
         segments.add(CodeLineSegment.of(codeLines: []));
       }
@@ -135,6 +154,7 @@ class CodeLines {
     }
   }
 
+  /// Appends lines from another collection.
   void addFrom(CodeLines codeLines, int start, [int? end]) {
     final sub = codeLines.sublines(start, end);
     if (sub.isEmpty) {
@@ -160,6 +180,7 @@ class CodeLines {
     }
   }
 
+  /// Whether this collection is equal to another.
   bool equals(CodeLines? codeLines) {
     if (codeLines == null) {
       return false;
@@ -199,7 +220,8 @@ class CodeLines {
       }
       offset += segments[i].length;
     }
-    // The worst is the distributions are different, we should compare them one by one
+    // The worst is the distributions are different, we should compare them one
+    // by one
     for (var i = offset; i < length1; i++) {
       if (this[i] != codeLines[i]) {
         return false;
@@ -208,6 +230,7 @@ class CodeLines {
     return true;
   }
 
+  /// Returns a range of lines from this collection.
   CodeLines sublines(int start, [int? end]) {
     end ??= length;
     if (end > length) {
@@ -251,10 +274,12 @@ class CodeLines {
     return CodeLines(newSegments);
   }
 
+  /// Removes all lines.
   void clear() {
     segments.clear();
   }
 
+  /// Converts the code lines to a string.
   String asString(TextLineBreak lineBreak, [bool expandChunks = true]) {
     final sb = StringBuffer();
     final length = this.length;
@@ -275,6 +300,7 @@ class CodeLines {
     return sb.toString();
   }
 
+  /// Converts a global line index to a line index.
   int index2lineIndex(int index) {
     if (index < 0 || index >= length) {
       return -1;
@@ -295,6 +321,7 @@ class CodeLines {
     return lineIndex;
   }
 
+  /// Converts a line index to a global line index.
   CodeLineIndex lineIndex2Index(int lineIndex) {
     if (lineIndex < 0) {
       return const CodeLineIndex(-1, -1);
@@ -346,6 +373,7 @@ class CodeLines {
     return CodeLineIndex(index + lineCount, chunkIndex);
   }
 
+  /// Returns the lines as a list.
   List<CodeLine> toList() {
     final codeLines = <CodeLine>[];
     for (final segment in segments) {
@@ -371,21 +399,28 @@ class CodeLines {
   }
 }
 
+/// A segment of code lines with a dirty state.
 @immutable
 class CodeLineSegment with ListMixin<CodeLine> {
+  /// Creates a code line segment.
   const new({required this.codeLines, this.dirty = false});
 
+  /// Creates code lines from the given lines.
   factory of({
     required List<CodeLine> codeLines,
     bool dirty = false,
   }) => _CodeLineSegmentQuckLineCount(codeLines: codeLines, dirty: dirty);
 
+  /// The code lines in this segment.
   final List<CodeLine> codeLines;
+
+  /// Whether this segment has changed since it was last rendered.
   final bool dirty;
 
   @override
   int get length => codeLines.length;
 
+  /// The number of lines.
   int get lineCount => codeLines.fold(
     0,
     (previousValue, element) => previousValue + element.lineCount,
@@ -426,9 +461,11 @@ class CodeLineSegment with ListMixin<CodeLine> {
     }
   }
 
+  /// Creates a copy of this segment.
   CodeLineSegment clone([int start = 0, int? end]) =>
       CodeLineSegment.of(codeLines: codeLines.sublist(start, end));
 
+  /// Creates a copy with the specified fields replaced.
   CodeLineSegment copyWith({List<CodeLine>? codeLines, bool? dirty}) {
     return CodeLineSegment.of(
       codeLines: codeLines ?? this.codeLines,

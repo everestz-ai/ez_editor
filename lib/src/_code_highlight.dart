@@ -66,8 +66,9 @@ class _CodeHighlighter extends ValueNotifier<List<_HighlightResult>> {
     required double maxWidth,
     int? maxLengthSingleLineRendering,
   }) {
-    _provider.updateBaseStyle(style);
-    _provider.updateMaxLengthSingleLineRendering(maxLengthSingleLineRendering);
+    _provider
+      ..updateBaseStyle(style)
+      ..updateMaxLengthSingleLineRendering(maxLengthSingleLineRendering);
     return _provider.build(
       _controller.buildTextSpan(
         context: _context,

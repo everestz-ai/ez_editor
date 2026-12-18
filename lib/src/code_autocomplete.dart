@@ -4,14 +4,17 @@ part of 'ez_editor.dart';
 ///
 /// See also [CodeKeywordPrompt], [CodeFieldPrompt] and [CodeFunctionPrompt].
 abstract class CodePrompt {
+  /// Creates a code prompt.
   const new({required this.word});
 
   /// Content associated with user input.
   ///
-  /// e.g. User input is 're', the prompt word 'return' will be displayed to user.
+  /// e.g. User input is 're', the prompt word 'return' will be displayed to
+  /// user.
   final String word;
 
-  /// Get the final auto completion content. In most cases it is equal to [word], but there are some exceptions.
+  /// Get the final auto completion content. In most cases it is equal to
+  /// [word], but there are some exceptions.
   /// For example, for functions, auto completion of parameters may be required.
   ///
   /// e.g. User input is 'he', 'hello(String name)' will be auto completed.
@@ -24,6 +27,7 @@ abstract class CodePrompt {
 /// The keyword autocomplate prompt. such as 'return', 'class', 'new' and so on.
 @immutable
 class CodeKeywordPrompt extends CodePrompt {
+  /// Creates a code keyword prompt.
   const new({required super.word});
 
   @override
@@ -50,9 +54,11 @@ class CodeKeywordPrompt extends CodePrompt {
 /// The field autocomplate prompt. Compared to [CodeKeywordPrompt],
 /// type definitions also need to be provided.
 ///
-/// If a line of code is 'String foo;', 'foo' is the word and 'String' is the type.
+/// If a line of code is 'String foo;', 'foo' is the word and 'String' is the
+/// type.
 @immutable
 class CodeFieldPrompt extends CodePrompt {
+  /// Creates a code field prompt.
   const new({
     required super.word,
     required this.type,
@@ -92,6 +98,7 @@ class CodeFieldPrompt extends CodePrompt {
 /// The function autocomplate prompt.
 @immutable
 class CodeFunctionPrompt extends CodePrompt {
+  /// Creates a code function prompt.
   const new({
     required super.word,
     required this.type,
@@ -148,12 +155,14 @@ class CodeFunctionPrompt extends CodePrompt {
 /// The autocomplete result selected by user, the editor will apply this
 /// to code content.
 class CodeAutocompleteResult {
+  /// Creates a code autocomplete result.
   const new({
     required this.input,
     required this.word,
     required this.selection,
   });
 
+  /// Creates an autocomplete result from a completed word.
   factory fromWord(String word) {
     return CodeAutocompleteResult(
       input: '',
@@ -164,8 +173,11 @@ class CodeAutocompleteResult {
 
   /// The autocomplete text.
   /// e.g.
-  /// If user inputs `go` and the word is `good`, we will replace `go` with `good`.
+  /// If user inputs `go` and the word is `good`, we will replace `go` with
+  /// `good`.
   final String input;
+
+  /// The text inserted when this autocomplete result is applied.
   final String word;
 
   /// The new selection after the autocompletion.
@@ -174,6 +186,7 @@ class CodeAutocompleteResult {
 
 /// The current user input and prompts for editing a run of text.
 class CodeAutocompleteEditingValue {
+  /// Creates a code autocomplete editing value.
   const new({
     required this.input,
     required this.prompts,
@@ -189,6 +202,7 @@ class CodeAutocompleteEditingValue {
   /// Current selected code prompt.
   final int index;
 
+  /// Creates a copy with the specified fields replaced.
   CodeAutocompleteEditingValue copyWith({
     String? input,
     List<CodePrompt>? prompts,
@@ -201,6 +215,7 @@ class CodeAutocompleteEditingValue {
     );
   }
 
+  /// The autocomplete result for the current prompt.
   CodeAutocompleteResult get autocomplete {
     final result = prompts[index].autocomplete;
     if (result.word.isEmpty) {
@@ -283,6 +298,7 @@ abstract class DefaultCodeAutocompletePromptsBuilder
 /// )
 /// ```
 class CodeAutocomplete extends StatelessWidget {
+  /// Creates a code autocomplete.
   const new({
     super.key,
     required this.viewBuilder,
@@ -290,8 +306,13 @@ class CodeAutocomplete extends StatelessWidget {
     required this.child,
   });
 
+  /// The builder used to create the autocomplete overlay.
   final CodeAutocompleteWidgetBuilder viewBuilder;
+
+  /// The builder used to generate autocomplete prompts.
   final CodeAutocompletePromptsBuilder promptsBuilder;
+
+  /// The widget below this widget in the tree.
   final Widget child;
 
   @override

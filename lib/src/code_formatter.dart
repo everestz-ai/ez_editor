@@ -1,6 +1,8 @@
 part of 'ez_editor.dart';
 
+/// Formats comments in editable code.
 abstract class CodeCommentFormatter {
+  /// Formats the given editing value.
   CodeLineEditingValue format(
     CodeLineEditingValue value,
     String indent,
@@ -8,7 +10,9 @@ abstract class CodeCommentFormatter {
   );
 }
 
+/// The default code comment formatter.
 abstract class DefaultCodeCommentFormatter implements CodeCommentFormatter {
+  /// Creates a default code comment formatter.
   factory({
     String? singleLinePrefix,
     String? multiLinePrefix,

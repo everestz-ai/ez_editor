@@ -75,6 +75,7 @@ class CodeComment {
 /// [marker] and [plus] default to the Material comment and add icons in
 /// `button` and white respectively.
 class CommentMarkers extends CustomPainter {
+  /// Creates a comment marker painter.
   new({
     required this.editor,
     required this.notifier,

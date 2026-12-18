@@ -1,6 +1,9 @@
 part of 'ez_editor.dart';
 
+/// A function that runs in an isolate and returns a result.
 typedef IsolateRunnable<Req, Res> = Res Function(Req req);
+
+/// A callback invoked with an isolate result.
 typedef IsolateCallback<Res> = void Function(Res res);
 
 /// Runs requests on a background isolate. Taskers with the same runnable

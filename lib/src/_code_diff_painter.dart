@@ -161,12 +161,13 @@ class _CodeDiffPainter extends CustomPainter {
         paintNumber(n, color, gutterWidth - 10, paragraph.top);
       }
     }
-    canvas.drawLine(
-      Offset(gutterWidth - 1, 0),
-      Offset(gutterWidth - 1, size.height),
-      fill..color = colors.divider,
-    );
-    canvas.restore();
+    canvas
+      ..drawLine(
+        Offset(gutterWidth - 1, 0),
+        Offset(gutterWidth - 1, size.height),
+        fill..color = colors.divider,
+      )
+      ..restore();
     label.dispose();
   }
 

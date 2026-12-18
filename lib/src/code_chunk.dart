@@ -1,6 +1,8 @@
 part of 'ez_editor.dart';
 
+/// Controls code chunk folding for an editor.
 class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
+  /// Creates a code chunk controller.
   new(CodeLineEditingController controller, this._analyzer) : super(const []) {
     _controller = controller is _CodeLineEditingControllerDelegate
         ? controller.delegate
@@ -22,6 +24,7 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
 
   late bool _shouldNotUpdateChunks;
 
+  /// Collapses the chunk at the given index.
   void collapse(int index) {
     final chunk = findByIndex(index);
     if (chunk == null) {
@@ -32,9 +35,8 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
       // Has collapsed or nothing to collapse
       return;
     }
-    final codeChunks = List<CodeChunk>.of(value);
-    // Remove sub chunks
-    codeChunks.removeWhere((e) => e.index > chunk.index && e.end < chunk.end);
+    final codeChunks = List<CodeChunk>.of(value)
+      ..removeWhere((e) => e.index > chunk.index && e.end < chunk.end);
     // Chunks after the collapsed should adjust the offset
     for (var i = 0; i < codeChunks.length; i++) {
       final e = codeChunks[i];
@@ -51,6 +53,7 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
     _shouldNotUpdateChunks = false;
   }
 
+  /// Expands the chunk at the given index.
   void expand(int index) {
     final codeLine = _controller.codeLines[index];
     if (!codeLine.chunkParent) {
@@ -73,14 +76,15 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
     }
     // Add self into the chunks if not exists
     if (!exists) {
-      codeChunks.add(CodeChunk(index, index + codeLine.chunks.length + 1));
-      // sort by index
-      codeChunks.sort((a, b) => a.index - b.index);
+      codeChunks
+        ..add(CodeChunk(index, index + codeLine.chunks.length + 1))
+        ..sort((a, b) => a.index - b.index);
     }
     value = codeChunks;
     _controller.expandChunk(index);
   }
 
+  /// Toggles the state at the given index.
   void toggle(int index) {
     if (_controller.codeLines[index].chunkParent) {
       expand(index);
@@ -89,6 +93,7 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
     }
   }
 
+  /// Finds the chunk at the given index, if any.
   CodeChunk? findByIndex(int index) {
     for (final chunk in value) {
       if (chunk.index == index) {
@@ -100,6 +105,7 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
     return null;
   }
 
+  /// Whether the chunk at the given index can be collapsed.
   bool canCollapse(int index) {
     return findByIndex(index)?.canCollapse ?? false;
   }
@@ -164,15 +170,22 @@ class CodeChunkController extends ValueNotifier<List<CodeChunk>> {
   }
 }
 
+/// A collapsible range of lines in a document.
 @immutable
 class CodeChunk {
+  /// Creates a code chunk.
   const new(this.index, this.end);
 
+  /// The zero-based line index where this chunk starts.
   final int index;
+
+  /// The zero-based line index where this chunk ends.
   final int end;
 
+  /// Whether this chunk can be collapsed.
   bool get canCollapse => collapseSize > 0;
 
+  /// The number of lines hidden when this chunk is collapsed.
   int get collapseSize => end - index - 1;
 
   @override
@@ -192,18 +205,24 @@ class CodeChunk {
   }
 }
 
+/// Analyzes code lines to find collapsible chunks.
 abstract class CodeChunkAnalyzer {
+  /// Runs the analyzer on the given code lines.
   List<CodeChunk> run(CodeLines codeLines);
 }
 
+/// A chunk analyzer that never produces chunks.
 class NonCodeChunkAnalyzer implements CodeChunkAnalyzer {
+  /// Creates a non code chunk analyzer.
   const new();
 
   @override
   List<CodeChunk> run(CodeLines codeLines) => const [];
 }
 
+/// The default code chunk analyzer.
 class DefaultCodeChunkAnalyzer implements CodeChunkAnalyzer {
+  /// Creates a default code chunk analyzer.
   const new();
 
   static const Map<String, String> _chunkSymbols = {
@@ -239,6 +258,7 @@ class DefaultCodeChunkAnalyzer implements CodeChunkAnalyzer {
     return chunks;
   }
 
+  /// Parses chunk symbols from the given code lines.
   @visibleForTesting
   List<CodeChunkSymbol> parse(CodeLines codeLines) {
     final symbols = <CodeChunkSymbol>[];
@@ -315,16 +335,22 @@ class DefaultCodeChunkAnalyzer implements CodeChunkAnalyzer {
     return symbols;
   }
 
+  /// Whether the character before the given index is an escape character.
   bool isPreEscapeChar(List<int> codeUnits, int index) {
     return index > 0 && codeUnits[index - 1] == r'\'.codeUnits.first;
   }
 }
 
+/// A bracket symbol found while parsing code chunks.
 @immutable
 class CodeChunkSymbol {
+  /// Creates a code chunk symbol.
   const new(this.value, this.index);
 
+  /// The bracket character.
   final String value;
+
+  /// The zero-based character index of this symbol.
   final int index;
 
   @override

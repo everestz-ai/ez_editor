@@ -47,7 +47,8 @@ class CodeEditorStyle {
   /// provided.
   ///
   /// The value provided in [fontFamily] will act as the preferred/first font
-  /// family that glyphs are looked for in, followed in order by the font families
+  /// family that glyphs are looked for in, followed in order by the font
+  /// families
   /// in [fontFamilyFallback]. When [fontFamily] is null or not provided, the
   /// first value in [fontFamilyFallback] acts as the preferred/first font
   /// family. When neither is provided, then the default platform font will
@@ -58,16 +59,19 @@ class CodeEditorStyle {
   /// found in a higher priority font family.
   ///
   /// The value provided in [fontFamily] will act as the preferred/first font
-  /// family that glyphs are looked for in, followed in order by the font families
+  /// family that glyphs are looked for in, followed in order by the font
+  /// families
   /// in [fontFamilyFallback]. If all font families are exhausted and no match
   /// was found, the default platform font family will be used instead.
   ///
-  /// When [fontFamily] is null or not provided, the first value in [fontFamilyFallback]
+  /// When [fontFamily] is null or not provided, the first value in
+  /// [fontFamilyFallback]
   /// acts as the preferred/first font family. When neither is provided, then
   /// the default platform font will be used. Providing an empty list or null
   /// for this property is the same as omitting it.
   ///
-  /// For example, if a glyph is not found in [fontFamily], then each font family
+  /// For example, if a glyph is not found in [fontFamily], then each font
+  /// family
   /// in [fontFamilyFallback] will be searched in order until it is found. If it
   /// is not found, then a box will be drawn in its place.
   ///
@@ -81,12 +85,14 @@ class CodeEditorStyle {
   ///
   /// When [fontHeight] is null or omitted, the line height will be determined
   /// by the font's metrics directly, which may differ from the fontSize.
-  /// When [fontHeight] is non-null, the line height of the span of text will be a
+  /// When [fontHeight] is non-null, the line height of the span of text will be
+  /// a
   /// multiple of [fontSize] and be exactly `fontSize * height` logical pixels
   /// tall.
   ///
   /// For most fonts, setting [fontHeight] to 1.0 is not the same as omitting or
-  /// setting height to null because the [fontSize] sets the height of the EM-square,
+  /// setting height to null because the [fontSize] sets the height of the
+  /// EM-square,
   /// which is different than the font provided metrics for line height. The
   /// following diagram illustrates the difference between the font-metrics
   /// defined line height and the line height produced with `height: 1.0`
@@ -169,6 +175,7 @@ class CodeEditorStyle {
 /// buttons of its own.
 @immutable
 class CodeLineWidget {
+  /// Creates a code line widget.
   const new({
     required this.key,
     required this.line,
@@ -183,6 +190,7 @@ class CodeLineWidget {
   /// is folded away, it shows under the fold's first line.
   final int line;
 
+  /// The widget below this widget in the tree.
   final Widget child;
 }
 
@@ -191,7 +199,8 @@ class CodeLineWidget {
 /// You can freely define the styles of the editor, such as text style,
 /// line number view, search view, scroll bar, etc.
 ///
-/// Similar to [TextField], editor uses [CodeLineEditingController] as the content controller.
+/// Similar to [TextField], editor uses [CodeLineEditingController] as the
+/// content controller.
 /// You can create a controller using the following code.
 ///
 /// ```dart
@@ -202,19 +211,26 @@ class CodeLineWidget {
 /// final controller = CodeLineEditingController.fromFile('/Users/megatronking/hello.py');
 /// ```
 ///
-/// If [wordWrap] mode is turned off, the editor will support both horizontal and vertical scrolling,
+/// If [wordWrap] mode is turned off, the editor will support both horizontal
+/// and vertical scrolling,
 /// and you can use [CodeScrollController] to control the scrolling.
 ///
-/// You can use [CodeFindBuilder] to create search widget and use [CodeFindController] to control the widget and
+/// You can use [CodeFindBuilder] to create search widget and use
+/// [CodeFindController] to control the widget and
 /// search actions.
 ///
-/// The editor has many built-in shortcut key actions. If you need to customize shortcut keys, you can use
-/// [shortcutsActivatorsBuilder] or [shortcutOverrideActions]. By default, the editor will use [DefaultCodeShortcutsActivatorsBuilder].
+/// The editor has many built-in shortcut key actions. If you need to customize
+/// shortcut keys, you can use
+/// [shortcutsActivatorsBuilder] or [shortcutOverrideActions]. By default, the
+/// editor will use [DefaultCodeShortcutsActivatorsBuilder].
 ///
-/// Regarding code folding, you can write a custom code folding analyzer with [chunkAnalyzer].
-/// By default, the editor will use [DefaultCodeChunkAnalyzer]. This works for some commonly used languages,
+/// Regarding code folding, you can write a custom code folding analyzer with
+/// [chunkAnalyzer].
+/// By default, the editor will use [DefaultCodeChunkAnalyzer]. This works for
+/// some commonly used languages,
 /// but may not work for some languages (such as python).
 class CodeEditor extends StatefulWidget {
+  /// Creates a code editor.
   const new({
     super.key,
     this.controller,
@@ -270,7 +286,8 @@ class CodeEditor extends StatefulWidget {
     }
   }
 
-  /// Similar to [TextField], editor uses [CodeLineEditingController] as the content controller.
+  /// Similar to [TextField], editor uses [CodeLineEditingController] as the
+  /// content controller.
   final CodeLineEditingController? controller;
 
   /// Controls horizontal and vertical scrolling.
@@ -294,10 +311,12 @@ class CodeEditor extends StatefulWidget {
   /// Text that suggests what sort of input the field accepts.
   final String? hint;
 
-  /// The padding of the editor field, excludes the addtional wdigets like line number widget.
+  /// The padding of the editor field, excludes the addtional wdigets like line
+  /// number widget.
   final EdgeInsetsGeometry? padding;
 
-  /// The margin value of the whole editor, includes the addtional wdigets like line number widget.
+  /// The margin value of the whole editor, includes the addtional wdigets like
+  /// line number widget.
   final EdgeInsetsGeometry? margin;
 
   /// Use this to build your own indicator widget like line number widget.
@@ -355,8 +374,10 @@ class CodeEditor extends StatefulWidget {
   /// Should wrap the word.
   final bool? wordWrap;
 
-  /// When entering a closed symbol, should the other half be automatically completed.
-  /// For example, when entering a double quote, the other half will be automatically added.
+  /// When entering a closed symbol, should the other half be automatically
+  /// completed.
+  /// For example, when entering a double quote, the other half will be
+  /// automatically added.
   /// Defaults to true.
   final bool? autocompleteSymbols;
 
@@ -364,7 +385,8 @@ class CodeEditor extends StatefulWidget {
   /// focused.
   ///
   /// If true, the keyboard will open as soon as this text field obtains focus.
-  /// Otherwise, the keyboard is only shown after the user taps the editor field.
+  /// Otherwise, the keyboard is only shown after the user taps the editor
+  /// field.
   ///
   /// Defaults to false.
   final bool? autofocus;

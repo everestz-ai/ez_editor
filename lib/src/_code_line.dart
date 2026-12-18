@@ -1007,12 +1007,12 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
     if (codeLines[start].chunkParent) {
       return;
     }
-    final newCodeLines = codeLines.sublines(0, start);
-    newCodeLines.add(
-      codeLines[start].copyWith(
-        chunks: codeLines.sublines(start + 1, end).toList(),
-      ),
-    );
+    final newCodeLines = codeLines.sublines(0, start)
+      ..add(
+        codeLines[start].copyWith(
+          chunks: codeLines.sublines(start + 1, end).toList(),
+        ),
+      );
     if (end < codeLines.length) {
       newCodeLines.addFrom(codeLines, end);
     }
@@ -1074,8 +1074,8 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
     if (!codeLines[index].chunkParent) {
       return;
     }
-    final newCodeLines = codeLines.sublines(0, index);
-    newCodeLines.add(codeLines[index].copyWith(chunks: const []));
+    final newCodeLines = codeLines.sublines(0, index)
+      ..add(codeLines[index].copyWith(chunks: const []));
     final collapsedChunks = codeLines[index].chunks;
     newCodeLines.addAll(collapsedChunks);
     if (index + 1 < codeLines.length) {
@@ -1310,13 +1310,14 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
         final preLine = codeLines[selection.baseIndex - 1];
         if (preLine.chunkParent) {
           // Should expand this chunk
-          newCodeLines.add(CodeLine(preLine.text));
-          newCodeLines.addAll(
-            preLine.chunks.sublist(0, preLine.chunks.length - 1),
-          );
-          newCodeLines.add(
-            baseLine.copyWith(text: preLine.chunks.last.text + baseLine.text),
-          );
+          newCodeLines
+            ..add(CodeLine(preLine.text))
+            ..addAll(
+              preLine.chunks.sublist(0, preLine.chunks.length - 1),
+            )
+            ..add(
+              baseLine.copyWith(text: preLine.chunks.last.text + baseLine.text),
+            );
           if (selection.baseIndex + 1 < codeLines.length) {
             newCodeLines.addFrom(codeLines, selection.baseIndex + 1);
           }
@@ -1403,10 +1404,11 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
         if (extentLine.chunkParent) {
           final nextLine = extentLine.chunks.first;
           // Should expand this chunk
-          newCodeLines.add(
-            nextLine.copyWith(text: extentLine.text + nextLine.text),
-          );
-          newCodeLines.addAll(extentLine.chunks.sublist(1));
+          newCodeLines
+            ..add(
+              nextLine.copyWith(text: extentLine.text + nextLine.text),
+            )
+            ..addAll(extentLine.chunks.sublist(1));
           if (selection.extentIndex + 1 < codeLines.length) {
             newCodeLines.addFrom(codeLines, selection.extentIndex + 1);
           }
@@ -1569,7 +1571,8 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
     newCodeLines.add(before);
     final alignIndent = before.substring(0, before.text.indentLength);
     final int offset;
-    // If the enter tap in a closure, we should add a new code line inside the closure
+    // If the enter tap in a closure, we should add a new code line inside the
+    // closure
     // with an addtional indent.
     // e.g.
     // {|} => {
@@ -1717,7 +1720,8 @@ class _CodeLineEditingControllerImpl extends ValueNotifier<CodeLineEditingValue>
         newCodeLines[i + selection.startIndex] = outdentCodeLines[i];
       }
     }
-    // If there are enough whitespace after the selection, we should keep the selection offset.
+    // If there are enough whitespace after the selection, we should keep the
+    // selection offset.
     final int whitespaceCountAfterBaseLine = max(
       0,
       _prefixWhitespaceCount(baseLine.text) - selection.baseOffset,

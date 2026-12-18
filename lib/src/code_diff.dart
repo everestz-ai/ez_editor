@@ -2,9 +2,16 @@ part of 'ez_editor.dart';
 
 /// The relationship between the two sides of an aligned diff row.
 enum CodeDiffLineType {
+  /// The line is unchanged.
   unchanged,
+
+  /// The line was added.
   added,
+
+  /// The line was removed.
   removed,
+
+  /// The line was modified.
   modified,
 
   /// The start of a patch hunk. Lines between hunks are not in the result.
@@ -33,14 +40,25 @@ class CodeDiffLine {
     this.header,
   });
 
+  /// The type of this diff line.
   final CodeDiffLineType type;
+
+  /// The one-based line number in the original text.
   final int? originalLineNumber;
+
+  /// The one-based line number in the modified text.
   final int? modifiedLineNumber;
+
+  /// The text on the original side, if present.
   final String? originalText;
+
+  /// The text on the modified side, if present.
   final String? modifiedText;
 
   /// Changed UTF-16 ranges, suitable for use with Flutter text spans.
   final List<TextRange> originalChanges;
+
+  /// The changed ranges in the modified text.
   final List<TextRange> modifiedChanges;
 
   /// The header line of a [CodeDiffLineType.hunk] row, such as
@@ -68,17 +86,25 @@ class CodeDiffResult {
 
   /// Compares on a background isolate on native platforms.
   ///
-  /// As with Flutter's `compute`, web comparisons run on the current event loop.
+  /// As with Flutter's `compute`, web comparisons run on the current event
+  /// loop.
   static Future<CodeDiffResult> compute(String original, String modified) =>
       _computeCodeDiff((original: original, modified: modified));
 
+  /// The original text.
   final String original;
+
+  /// The modified text.
   final String modified;
+
+  /// The aligned diff lines.
   final List<CodeDiffLine> lines;
 
+  /// Whether the original and modified text are identical.
   bool get identical =>
       lines.every((line) => line.type == CodeDiffLineType.unchanged);
 
+  /// The number of added or modified lines.
   int get addedLineCount => lines
       .where(
         (line) =>
@@ -87,6 +113,7 @@ class CodeDiffResult {
       )
       .length;
 
+  /// The number of removed or modified lines.
   int get removedLineCount => lines
       .where(
         (line) =>
@@ -98,6 +125,7 @@ class CodeDiffResult {
 
 /// Diff-specific colors. Unspecified colors follow the ambient brightness.
 class CodeDiffStyle {
+  /// Creates a code diff style.
   const new({
     this.addedLineColor,
     this.removedLineColor,
@@ -112,25 +140,48 @@ class CodeDiffStyle {
     this.dividerColor,
   });
 
+  /// The added line color.
   final Color? addedLineColor;
+
+  /// The removed line color.
   final Color? removedLineColor;
+
+  /// The added text color.
   final Color? addedTextColor;
+
+  /// The removed text color.
   final Color? removedTextColor;
+
+  /// The added indicator color.
   final Color? addedIndicatorColor;
+
+  /// The removed indicator color.
   final Color? removedIndicatorColor;
+
+  /// The gap color.
   final Color? gapColor;
+
+  /// The gap stripe color.
   final Color? gapStripeColor;
+
+  /// The hunk line color.
   final Color? hunkLineColor;
+
+  /// The line number color.
   final Color? lineNumberColor;
+
+  /// The divider color.
   final Color? dividerColor;
 }
 
 /// A selectable, read-only diff, split with synchronized vertical scrolling
 /// or unified in one pane.
 ///
-/// Requires bounded width and height, just like [CodeEditor]. Lines do not wrap,
+/// Requires bounded width and height, just like [CodeEditor]. Lines do not
+/// wrap,
 /// so insertions and deletions remain aligned at every viewport width.
 class CodeDiff extends StatefulWidget {
+  /// Creates a code diff.
   const new({
     super.key,
     required String this.original,
@@ -156,17 +207,32 @@ class CodeDiff extends StatefulWidget {
   }) : original = null,
        modified = null;
 
+  /// The original text.
   final String? original;
+
+  /// The modified text.
   final String? modified;
+
+  /// A precomputed comparison to display, if one was provided.
   final CodeDiffResult? result;
+
+  /// How the diff is laid out.
   final CodeDiffLayout layout;
+
+  /// The style applied to the editor content.
   final CodeEditorStyle editorStyle;
+
+  /// The diff-specific colors.
   final CodeDiffStyle diffStyle;
 
   /// Caller-owned controllers are never disposed by the diff. The unified
   /// layout scrolls with [modifiedScrollController].
   final CodeScrollController? originalScrollController;
+
+  /// The scroll controller for the modified side.
   final CodeScrollController? modifiedScrollController;
+
+  /// Whether horizontal scrolling is synchronized between both sides.
   final bool synchronizeHorizontalScrolling;
 
   @override

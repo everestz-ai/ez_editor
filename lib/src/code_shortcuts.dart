@@ -1,66 +1,171 @@
 part of 'ez_editor.dart';
 
+/// A code shortcut type.
 enum CodeShortcutType {
+  /// Selects all content.
   selectAll,
+
+  /// Cuts the selected content.
   cut,
+
+  /// Copies the selected content.
   copy,
+
+  /// Pastes clipboard content.
   paste,
+
+  /// Deletes the selected content.
   delete,
+
+  /// Deletes the character before the cursor.
   backspace,
+
+  /// Undoes the last edit.
   undo,
+
+  /// Redoes the last undone edit.
   redo,
+
+  /// Selects the current line.
   lineSelect,
+
+  /// Deletes the current line.
   lineDelete,
+
+  /// Deletes from the cursor to the end of the line.
   lineDeleteForward,
+
+  /// Deletes from the cursor to the start of the line.
   lineDeleteBackward,
+
+  /// Moves the current line up.
   lineMoveUp,
+
+  /// Moves the current line down.
   lineMoveDown,
+
+  /// Moves the cursor up.
   cursorMoveUp,
+
+  /// Moves the cursor down.
   cursorMoveDown,
+
+  /// Moves the cursor forward.
   cursorMoveForward,
+
+  /// Moves the cursor backward.
   cursorMoveBackward,
+
+  /// Moves the cursor to the start of the line.
   cursorMoveLineStart,
+
+  /// Moves the cursor to the end of the line.
   cursorMoveLineEnd,
+
+  /// Moves the cursor to the start of the document.
   cursorMovePageStart,
+
+  /// Moves the cursor to the end of the document.
   cursorMovePageEnd,
+
+  /// Moves the cursor up one page.
   cursorMovePageUp,
+
+  /// Moves the cursor down one page.
   cursorMovePageDown,
+
+  /// Moves the cursor to the next word boundary.
   cursorMoveWordBoundaryForward,
+
+  /// Moves the cursor to the previous word boundary.
   cursorMoveWordBoundaryBackward,
+
+  /// Extends the selection upward.
   selectionExtendUp,
+
+  /// Extends the selection downward.
   selectionExtendDown,
+
+  /// Extends the selection forward.
   selectionExtendForward,
+
+  /// Extends the selection backward.
   selectionExtendBackward,
+
+  /// Extends the selection to the start of the line.
   selectionExtendLineStart,
+
+  /// Extends the selection to the end of the line.
   selectionExtendLineEnd,
+
+  /// Extends the selection to the start of the document.
   selectionExtendPageStart,
+
+  /// Extends the selection to the end of the document.
   selectionExtendPageEnd,
+
+  /// Extends the selection to the next word boundary.
   selectionExtendWordBoundaryForward,
+
+  /// Extends the selection to the previous word boundary.
   selectionExtendWordBoundaryBackward,
+
+  /// Deletes the word after the cursor.
   wordDeleteForward,
+
+  /// Deletes the word before the cursor.
   wordDeleteBackward,
+
+  /// Indents the selected lines.
   indent,
+
+  /// Outdents the selected lines.
   outdent,
+
+  /// Inserts a new line.
   newLine,
+
+  /// Transposes the characters around the cursor.
   transposeCharacters,
+
+  /// Toggles a single-line comment.
   singleLineComment,
+
+  /// Toggles a multi-line comment.
   multiLineComment,
+
+  /// Opens the find panel.
   find,
+
+  /// Toggles case-sensitive search.
   findToggleMatchCase,
+
+  /// Toggles regular expression search.
   findToggleRegex,
+
+  /// Opens the replace panel.
   replace,
+
+  /// Saves the current content.
   save,
+
+  /// Dismisses the current editor action.
   esc,
 }
 
+/// Builds keyboard shortcut activators for a shortcut type.
 abstract class CodeShortcutsActivatorsBuilder {
+  /// Creates a code shortcuts activators builder.
   const new();
 
+  /// Builds the value for the given input.
   List<ShortcutActivator>? build(CodeShortcutType type);
 }
 
+/// The default keyboard shortcut activator builder.
 class DefaultCodeShortcutsActivatorsBuilder
     extends CodeShortcutsActivatorsBuilder {
+  /// Creates a default code shortcuts activators builder.
   const new();
 
   @override
@@ -71,152 +176,247 @@ class DefaultCodeShortcutsActivatorsBuilder
   }
 }
 
+/// An intent that modifies editable code.
 abstract class CodeShortcutEditableIntent extends Intent {
+  /// Creates a code shortcut editable intent.
   const new();
 }
 
+/// An intent for code shortcut select all.
 class CodeShortcutSelectAllIntent extends Intent {
+  /// Creates a code shortcut select all intent.
   const new();
 }
 
+/// An intent for code shortcut copy.
 class CodeShortcutCopyIntent extends Intent {
+  /// Creates a code shortcut copy intent.
   const new();
 }
 
+/// An intent for code shortcut cut.
 class CodeShortcutCutIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut cut intent.
   const new();
 }
 
+/// An intent for code shortcut paste.
 class CodeShortcutPasteIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut paste intent.
   const new();
 }
 
+/// An intent for code shortcut undo.
 class CodeShortcutUndoIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut undo intent.
   const new();
 }
 
+/// An intent for code shortcut redo.
 class CodeShortcutRedoIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut redo intent.
   const new();
 }
 
+/// An intent for code shortcut line select.
 class CodeShortcutLineSelectIntent extends Intent {
+  /// Creates a code shortcut line select intent.
   const new();
 }
 
+/// An intent for shortcut line delete.
 class ShortcutLineDeleteIntent extends CodeShortcutEditableIntent {
+  /// Creates a shortcut line delete intent.
   const new();
 }
 
+/// An intent for shortcut line move.
 class ShortcutLineMoveIntent extends CodeShortcutEditableIntent {
+  /// Creates a shortcut line move intent.
   const new(this.direction);
+
+  /// The direction of movement.
   final VerticalDirection direction;
 }
 
+/// An intent for shortcut line delete direction.
 class ShortcutLineDeleteDirectionIntent extends CodeShortcutEditableIntent {
+  /// Creates a shortcut line delete direction intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut indent.
 class CodeShortcutIndentIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut indent intent.
   const new();
 }
 
+/// An intent for code shortcut outdent.
 class CodeShortcutOutdentIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut outdent intent.
   const new();
 }
 
+/// An intent for code shortcut comment.
 class CodeShortcutCommentIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut comment intent.
   const new(this.single);
+
+  /// Whether the action applies to a single line.
   final bool single;
 }
 
+/// An intent for code shortcut cursor move.
 class CodeShortcutCursorMoveIntent extends Intent {
+  /// Creates a code shortcut cursor move intent.
   const new(this.direction);
+
+  /// The direction of movement.
   final AxisDirection direction;
 }
 
+/// An intent for code shortcut cursor move line edge.
 class CodeShortcutCursorMoveLineEdgeIntent extends Intent {
+  /// Creates a code shortcut cursor move line edge intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut cursor move doc edge.
 class CodeShortcutCursorMoveDocEdgeIntent extends Intent {
+  /// Creates a code shortcut cursor move doc edge intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut cursor move page.
 class CodeShortcutCursorMovePageIntent extends Intent {
+  /// Creates a code shortcut cursor move page intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut cursor move word boundary.
 class CodeShortcutCursorMoveWordBoundaryIntent extends Intent {
+  /// Creates a code shortcut cursor move word boundary intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut selection extend.
 class CodeShortcutSelectionExtendIntent extends Intent {
+  /// Creates a code shortcut selection extend intent.
   const new(this.direction);
+
+  /// The direction of movement.
   final AxisDirection direction;
 }
 
+/// An intent for code shortcut selection extend line edge.
 class CodeShortcutSelectionExtendLineEdgeIntent extends Intent {
+  /// Creates a code shortcut selection extend line edge intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut selection extend page edge.
 class CodeShortcutSelectionExtendPageEdgeIntent extends Intent {
+  /// Creates a code shortcut selection extend page edge intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut selection extend word boundary.
 class CodeShortcutSelectionExtendWordBoundaryIntent extends Intent {
+  /// Creates a code shortcut selection extend word boundary intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for shortcut word delete direction.
 class ShortcutWordDeleteDirectionIntent extends CodeShortcutEditableIntent {
+  /// Creates a shortcut word delete direction intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut delete.
 class CodeShortcutDeleteIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut delete intent.
   const new(this.forward);
+
+  /// Whether movement is forward.
   final bool forward;
 }
 
+/// An intent for code shortcut new line.
 class CodeShortcutNewLineIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut new line intent.
   const new();
 }
 
+/// An intent for code shortcut transpose characters.
 class CodeShortcutTransposeCharactersIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut transpose characters intent.
   const new();
 }
 
+/// An intent for code shortcut find.
 class CodeShortcutFindIntent extends Intent {
+  /// Creates a code shortcut find intent.
   const new();
 }
 
+/// An intent for code shortcut find toggle match case.
 class CodeShortcutFindToggleMatchCaseIntent extends Intent {
+  /// Creates a code shortcut find toggle match case intent.
   const new();
 }
 
+/// An intent for code shortcut find toggle regex.
 class CodeShortcutFindToggleRegexIntent extends Intent {
+  /// Creates a code shortcut find toggle regex intent.
   const new();
 }
 
+/// An intent for code shortcut replace.
 class CodeShortcutReplaceIntent extends CodeShortcutEditableIntent {
+  /// Creates a code shortcut replace intent.
   const new();
 }
 
+/// An intent for code shortcut save.
 class CodeShortcutSaveIntent extends Intent {
+  /// Creates a code shortcut save intent.
   const new();
 }
 
+/// An intent for code shortcut esc.
 class CodeShortcutEscIntent extends Intent {
+  /// Creates a code shortcut esc intent.
   const new();
 }
 
+/// The default intent for each shortcut type.
 const Map<CodeShortcutType, Intent> kCodeShortcutIntents = {
   CodeShortcutType.selectAll: CodeShortcutSelectAllIntent(),
   CodeShortcutType.cut: CodeShortcutCutIntent(),
@@ -468,7 +668,8 @@ _kDefaultCommonCodeShortcutsActivators = {
   CodeShortcutType.copy: [
     SingleActivator(LogicalKeyboardKey.keyC, control: true),
     SingleActivator(LogicalKeyboardKey.insert, control: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad0, shift: true, control: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad0, shift: true,
+    // control: true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad0, control: true),
   ],
   CodeShortcutType.paste: [
@@ -503,12 +704,14 @@ _kDefaultCommonCodeShortcutsActivators = {
   ],
   CodeShortcutType.lineMoveUp: [
     SingleActivator(LogicalKeyboardKey.arrowUp, alt: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad8, shift: true, alt: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad8, shift: true, alt:
+    // true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad8, alt: true),
   ],
   CodeShortcutType.lineMoveDown: [
     SingleActivator(LogicalKeyboardKey.arrowDown, alt: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad2, shift: true, alt: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad2, shift: true, alt:
+    // true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad2, alt: true),
   ],
   CodeShortcutType.cursorMoveUp: [
@@ -543,12 +746,14 @@ _kDefaultCommonCodeShortcutsActivators = {
   ],
   CodeShortcutType.cursorMovePageStart: [
     SingleActivator(LogicalKeyboardKey.home, control: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad7, shift: true, control: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad7, shift: true,
+    // control: true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad7, control: true),
   ],
   CodeShortcutType.cursorMovePageEnd: [
     SingleActivator(LogicalKeyboardKey.end, control: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad1, shift: true, control: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad1, shift: true,
+    // control: true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad1, control: true),
   ],
   CodeShortcutType.cursorMovePageUp: [
@@ -559,12 +764,14 @@ _kDefaultCommonCodeShortcutsActivators = {
   ],
   CodeShortcutType.cursorMoveWordBoundaryBackward: [
     SingleActivator(LogicalKeyboardKey.arrowLeft, control: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad4, shift: true, control: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad4, shift: true,
+    // control: true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad4, control: true),
   ],
   CodeShortcutType.cursorMoveWordBoundaryForward: [
     SingleActivator(LogicalKeyboardKey.arrowRight, control: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpad6, shift: true, control: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpad6, shift: true,
+    // control: true),
     // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad6, control: true),
   ],
   CodeShortcutType.selectionExtendUp: [
@@ -585,11 +792,13 @@ _kDefaultCommonCodeShortcutsActivators = {
   ],
   CodeShortcutType.selectionExtendPageStart: [
     SingleActivator(LogicalKeyboardKey.home, shift: true, control: true),
-    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad7, shift: true, control: true),
+    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad7, shift: true,
+    // control: true),
   ],
   CodeShortcutType.selectionExtendPageEnd: [
     SingleActivator(LogicalKeyboardKey.end, shift: true, control: true),
-    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad1, shift: true, control: true),
+    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad1, shift: true,
+    // control: true),
   ],
   CodeShortcutType.selectionExtendLineStart: [
     SingleActivator(LogicalKeyboardKey.home, shift: true),
@@ -601,16 +810,20 @@ _kDefaultCommonCodeShortcutsActivators = {
   ],
   CodeShortcutType.selectionExtendWordBoundaryForward: [
     SingleActivator(LogicalKeyboardKey.arrowLeft, shift: true, control: true),
-    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad4, shift: true, control: true),
+    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad4, shift: true,
+    // control: true),
   ],
   CodeShortcutType.selectionExtendWordBoundaryBackward: [
     SingleActivator(LogicalKeyboardKey.arrowRight, shift: true, control: true),
-    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad6, shift: true, control: true),
+    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpad6, shift: true,
+    // control: true),
   ],
   CodeShortcutType.wordDeleteForward: [
     SingleActivator(LogicalKeyboardKey.delete, control: true),
-    // NumLockedSingleActivator(LogicalKeyboardKey.numpadDecimal, shift: true, control: true),
-    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpadDecimal, control: true),
+    // NumLockedSingleActivator(LogicalKeyboardKey.numpadDecimal, shift: true,
+    // control: true),
+    // NumUnlockedSingleActivator(LogicalKeyboardKey.numpadDecimal, control:
+    // true),
   ],
   CodeShortcutType.wordDeleteBackward: [
     SingleActivator(LogicalKeyboardKey.backspace, control: true),
@@ -656,7 +869,9 @@ _kDefaultCommonCodeShortcutsActivators = {
   CodeShortcutType.esc: [SingleActivator(LogicalKeyboardKey.escape)],
 };
 
+/// A shortcut activator that only accepts events while Num Lock is on.
 class NumLockedSingleActivator extends SingleActivator {
+  /// Creates a num locked single activator.
   const new(
     super.trigger, {
     super.control = false,
@@ -668,14 +883,17 @@ class NumLockedSingleActivator extends SingleActivator {
 
   @override
   bool accepts(KeyEvent event, HardwareKeyboard state) {
-    // lockModesEnabled is not correctly if the numLock is enabled before the app is started.
+    // lockModesEnabled is not correctly if the numLock is enabled before the
+    // app is started.
     // See https://github.com/flutter/flutter/issues/98377
     return super.accepts(event, state) &&
         state.lockModesEnabled.contains(KeyboardLockMode.numLock);
   }
 }
 
+/// A shortcut activator that only accepts events while Num Lock is off.
 class NumUnlockedSingleActivator extends SingleActivator {
+  /// Creates a num unlocked single activator.
   const new(
     super.trigger, {
     super.control = false,
@@ -687,7 +905,8 @@ class NumUnlockedSingleActivator extends SingleActivator {
 
   @override
   bool accepts(KeyEvent event, HardwareKeyboard state) {
-    // lockModesEnabled is not correctly if the numLock is enabled before the app is started.
+    // lockModesEnabled is not correctly if the numLock is enabled before the
+    // app is started.
     // See https://github.com/flutter/flutter/issues/98377
     return super.accepts(event, state) &&
         !state.lockModesEnabled.contains(KeyboardLockMode.numLock);

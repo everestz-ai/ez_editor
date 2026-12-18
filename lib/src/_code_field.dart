@@ -129,6 +129,7 @@ class _CodeField extends SingleChildRenderObjectWidget {
   }
 }
 
+/// The duration used to animate a position to the center of the editor.
 const Duration positionCenteringDuration = Duration(milliseconds: 300);
 
 class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
@@ -444,7 +445,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
   /// The [LayerLink] of start selection handle.
   ///
   /// [RenderEditable] is responsible for calculating the [Offset] of this
-  /// [LayerLink], which will be used as [CompositedTransformTarget] of start handle.
+  /// [LayerLink], which will be used as [CompositedTransformTarget] of start
+  /// handle.
   LayerLink get startHandleLayerLink => _startHandleLayerLink;
   LayerLink _startHandleLayerLink;
   set startHandleLayerLink(LayerLink value) {
@@ -458,7 +460,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
   /// The [LayerLink] of end selection handle.
   ///
   /// [RenderEditable] is responsible for calculating the [Offset] of this
-  /// [LayerLink], which will be used as [CompositedTransformTarget] of end handle.
+  /// [LayerLink], which will be used as [CompositedTransformTarget] of end
+  /// handle.
   LayerLink get endHandleLayerLink => _endHandleLayerLink;
   LayerLink _endHandleLayerLink;
   set endHandleLayerLink(LayerLink value) {
@@ -469,7 +472,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
     markNeedsPaint();
   }
 
-  /// Track whether position of the start of the selected text is within the viewport.
+  /// Track whether position of the start of the selected text is within the
+  /// viewport.
   ///
   /// For example, if the text contains "Hello World", and the user selects
   /// "Hello", then scrolls so only "World" is visible, this will become false.
@@ -485,7 +489,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
     true,
   );
 
-  /// Track whether position of the end of the selected text is within the viewport.
+  /// Track whether position of the end of the selected text is within the
+  /// viewport.
   ///
   /// For example, if the text contains "Hello World", and the user selects
   /// "World", then scrolls so only "Hello" is visible, this will become
@@ -1106,11 +1111,11 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
     // _Trace.begin('CodeField paint');
     context.paintChild(_backgroundRender, offset);
 
-    final canvas = context.canvas;
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
-    );
+    final canvas = context.canvas
+      ..save()
+      ..clipRect(
+        Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
+      );
     _drawText(canvas, offset);
     canvas.restore();
 
@@ -1288,7 +1293,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
         );
       }
     }
-    // The codes length maybe changed, this will make the displayParagraphs empty.
+    // The codes length maybe changed, this will make the displayParagraphs
+    // empty.
     if (_displayParagraphs.isEmpty) {
       _updateDisplayRenderParagraphs(cycle + 1);
       return;
@@ -1312,7 +1318,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
       );
       _horizontalViewport!.applyContentDimensions(0, _horizontalViewportSize!);
     }
-    // applyContentDimensions will change the _verticalViewport.pixels, we should
+    // applyContentDimensions will change the _verticalViewport.pixels, we
+    // should
     // rebuild — but only while there is something above to build.
     //
     // The gap at the top also appears when the offset is simply out of range, a
@@ -1348,8 +1355,9 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
     if (_displayParagraphs.isEmpty) {
       return;
     }
-    canvas.save();
-    canvas.translate(offset.dx, offset.dy);
+    canvas
+      ..save()
+      ..translate(offset.dx, offset.dy);
     for (final paragraph in _displayParagraphs) {
       final drawOffset = paragraph.offset - paintOffset;
       paragraph.draw(canvas, drawOffset);
@@ -1394,13 +1402,14 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
     const double radius = 1;
     const double start = 3;
     const double interval = 3;
-    canvas.drawCircle(offset + Offset(start, dy), radius, _paint);
-    canvas.drawCircle(offset + Offset(start + interval, dy), radius, _paint);
-    canvas.drawCircle(
-      offset + Offset(start + interval * 2, dy),
-      radius,
-      _paint,
-    );
+    canvas
+      ..drawCircle(offset + Offset(start, dy), radius, _paint)
+      ..drawCircle(offset + Offset(start + interval, dy), radius, _paint)
+      ..drawCircle(
+        offset + Offset(start + interval * 2, dy),
+        radius,
+        _paint,
+      );
     return Rect.fromLTWH(
       offset.dx + start - radius,
       offset.dy,
@@ -1465,8 +1474,8 @@ class _CodeFieldRender extends RenderBox implements MouseTrackerAnnotation {
   }
 
   void _calculatePreferredLineHeight() {
-    final painter = TextPainter(textDirection: TextDirection.ltr);
-    painter.text = TextSpan(text: '0', style: _textStyle);
+    final painter = TextPainter(textDirection: TextDirection.ltr)
+      ..text = TextSpan(text: '0', style: _textStyle);
     _preferredLineHeight = painter.preferredLineHeight;
     _foregroundRender.find<_CodeFieldCursorPainter>().height =
         painter.preferredLineHeight;
@@ -1649,11 +1658,11 @@ class _CodeFieldExtraRender extends RenderBox {
     final parent = this.parent;
     assert(parent != null, 'parent must not be null');
     // _Trace.begin('CodeField ExtraRender');
-    final canvas = context.canvas;
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
-    );
+    final canvas = context.canvas
+      ..save()
+      ..clipRect(
+        Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
+      );
     for (final painter in painters) {
       painter.paint(context.canvas, size, parent!);
     }
@@ -1744,16 +1753,17 @@ class _CodeCursorLinePainter extends _CodeFieldExtraPainter {
       return;
     }
     _paint.color = _color!;
-    canvas.drawLine(
-      Offset(0, offset.dy),
-      Offset(size.width, offset.dy),
-      _paint,
-    );
-    canvas.drawLine(
-      Offset(0, offset.dy + paragraph.preferredLineHeight),
-      Offset(size.width, offset.dy + paragraph.preferredLineHeight),
-      _paint,
-    );
+    canvas
+      ..drawLine(
+        Offset(0, offset.dy),
+        Offset(size.width, offset.dy),
+        _paint,
+      )
+      ..drawLine(
+        Offset(0, offset.dy + paragraph.preferredLineHeight),
+        Offset(size.width, offset.dy + paragraph.preferredLineHeight),
+        _paint,
+      );
   }
 }
 

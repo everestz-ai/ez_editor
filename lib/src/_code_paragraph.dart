@@ -190,7 +190,8 @@ class _ParagraphImpl extends IParagraph {
     return value & 0xF800 == 0xD800;
   }
 
-  // Checks if the glyph is either [Unicode.RLM] or [Unicode.LRM]. These values take
+  // Checks if the glyph is either [Unicode.RLM] or [Unicode.LRM]. These values
+  // take
   // up zero space and do not have valid bounding boxes around them.
   //
   // We do not directly use the [Unicode] constants since they are strings.
@@ -201,9 +202,11 @@ class _ParagraphImpl extends IParagraph {
   // Unfortunately, using full precision floating point here causes bad layouts
   // because floating point math isn't associative. If we add and subtract
   // padding, for example, we'll get different values when we estimate sizes and
-  // when we actually compute layout because the operations will end up associated
+  // when we actually compute layout because the operations will end up
+  // associated
   // differently. To work around this problem for now, we round fractional pixel
-  // values up to the nearest whole pixel value. The right long-term fix is to do
+  // values up to the nearest whole pixel value. The right long-term fix is to
+  // do
   // layout using fixed precision arithmetic.
   double _applyFloatingPointHack(double layoutValue) {
     return layoutValue.ceilToDouble();
@@ -237,8 +240,8 @@ class _CodeParagraphProvider {
       ),
     );
     _style = uiStyle;
-    final painter = TextPainter(textDirection: TextDirection.ltr);
-    painter.text = TextSpan(text: '0', style: style);
+    final painter = TextPainter(textDirection: TextDirection.ltr)
+      ..text = TextSpan(text: '0', style: style);
     _preferredLineHeight = painter.preferredLineHeight;
     clearCache();
   }
@@ -320,8 +323,7 @@ class _CodeParagraphProvider {
     }
     final builder = ui.ParagraphBuilder(style);
     span.build(builder);
-    final paragraph = builder.build();
-    paragraph.layout(_constraints!);
+    final paragraph = builder.build()..layout(_constraints!);
     return _ParagraphImpl(
       text: plainText,
       span: span,

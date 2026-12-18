@@ -409,7 +409,8 @@ class _CodeFindControllerImpl extends ValueNotifier<CodeFindValue?>
         return;
       }
     }
-    // If the selection is in a nested chunk, we should expand the chunk from outside one by one
+    // If the selection is in a nested chunk, we should expand the chunk from
+    // outside one by one
     _expandChunkIfSelectionInvisible(match);
   }
 

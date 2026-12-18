@@ -413,8 +413,8 @@ class _CodeEditableState extends State<_CodeEditable>
     try {
       autocompleteState = context
           .findAncestorStateOfType<_CodeAutocompleteState>();
-    } catch (e) {
-      // Ignore the error when the widget is disposed.
+      // ignore: avoid_catching_errors
+    } on FlutterError {
       return;
     }
     if (autocompleteState == null) {

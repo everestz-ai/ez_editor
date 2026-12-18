@@ -1,6 +1,8 @@
 part of 'ez_editor.dart';
 
-// The time the animation of the floating cursor snapping to the final cursor position will take.
+// The time the animation of the floating cursor snapping to the final cursor
+// position will take.
+/// The duration used to snap the floating cursor into place.
 const Duration floatingCursorSnapDuration = Duration(milliseconds: 300);
 
 // Class containing the floating cursor control logic.
@@ -11,7 +13,8 @@ class _CodeFloatingCursorController
   late final _CodeCursorBlinkController _blinkController;
   late final AnimationController _animationController;
 
-  /// Sets the [Offset] and [CodeLineSelection] of the cursors. Setting either one of these offsets
+  /// Sets the [Offset] and [CodeLineSelection] of the cursors. Setting either
+  /// one of these offsets
   /// to null is equivalent to turning off the corresponding cursor.
   void setFloatingCursorPositions({
     Offset? floatingCursorOffset,
@@ -88,8 +91,10 @@ class _CodeFloatingCursorController
     super.dispose();
   }
 
-  /// The two methods below are meant to only be used for property injection. Both [_blinkController] and [_animationController]
-  /// have to be set before calling any of the other methods for the [_CodeFloatingCursorController] to work properly.
+  /// The two methods below are meant to only be used for property injection.
+  /// Both [_blinkController] and [_animationController]
+  /// have to be set before calling any of the other methods for the
+  /// [_CodeFloatingCursorController] to work properly.
 
   set blinkController(_CodeCursorBlinkController value) {
     _blinkController = value;
@@ -117,12 +122,15 @@ class _FloatingCursorState {
   /// The offset of the floating cursor.
   final Offset? floatingCursorOffset;
 
-  /// The offset of the preview cursor. The preview cursor is only visible when the floating cursor is hovering to the right of
-  /// the end of the line, where no text is present. It shows where the actual cursor would end up if the floating cursor would
+  /// The offset of the preview cursor. The preview cursor is only visible when
+  /// the floating cursor is hovering to the right of
+  /// the end of the line, where no text is present. It shows where the actual
+  /// cursor would end up if the floating cursor would
   /// be stoped in that moment.
   final Offset? previewCursorOffset;
 
-  /// The offset where the actual cursor would be placed if floating cursor would be stopped.
+  /// The offset where the actual cursor would be placed if floating cursor
+  /// would be stopped.
   final Offset? finalCursorOffset;
 
   final CodeLineSelection? finalCursorSelection;

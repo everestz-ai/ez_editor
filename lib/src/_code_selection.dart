@@ -422,11 +422,13 @@ class _CodeSelectionGestureDetectorState
 }
 
 enum _SelectionChangedCause {
-  /// The user tapped down on the text and that caused the selection (or the location
+  /// The user tapped down on the text and that caused the selection (or the
+  /// location
   /// of the cursor) to change.
   tapDown,
 
-  /// The user tapped up on the text and that caused the selection (or the location
+  /// The user tapped up on the text and that caused the selection (or the
+  /// location
   /// of the cursor) to change.
   tapUp,
 
@@ -447,6 +449,7 @@ abstract class _SelectionOverlayController {
   void dispose();
 }
 
+/// A callback invoked when the selection toolbar is shown.
 typedef OnToolbarShow = void Function(
   BuildContext context,
   TextSelectionToolbarAnchors anchors,
@@ -1165,7 +1168,8 @@ class _SelectionHandleOverlayState extends State<_SelectionHandleOverlay>
                   GestureRecognizerFactoryWithHandlers<PanGestureRecognizer>(
                     () => PanGestureRecognizer(
                       debugOwner: this,
-                      // Mouse events select the text and do not drag the cursor.
+                      // Mouse events select the text and do not drag the
+                      // cursor.
                       supportedDevices: <PointerDeviceKind>{
                         PointerDeviceKind.touch,
                         PointerDeviceKind.stylus,

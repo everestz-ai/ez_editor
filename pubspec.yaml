@@ -14,12 +14,12 @@ environment:
   flutter: ">=3.44.0"
 
 dependencies:
-  cupertino_ui: any
+  cupertino_ui: ^1.1.8
   flutter:
     sdk: flutter
     
   isolate_manager: ^6.3.2
-  material_ui: ^1.1.0
+  material_ui: ^1.14.0
   re_highlight: ^0.0.3
 
 dev_dependencies:

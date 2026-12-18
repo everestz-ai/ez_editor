@@ -123,7 +123,8 @@ class _CodeInputController extends ChangeNotifier
   @override
   void updateEditingValueWithDeltas(List<TextEditingDelta> textEditingDeltas) {
     if (_updateCausedByFloatingCursor) {
-      // This is necessary because otherwise the content of the line where the floating cursor was started
+      // This is necessary because otherwise the content of the line where the
+      // floating cursor was started
       // will be pasted over to the line where the floating cursor was stopped.
       _updateCausedByFloatingCursor = false;
       return;
@@ -213,7 +214,8 @@ class _CodeInputController extends ChangeNotifier
           updatedOffset.dy.clamp(topBound, bottomBound),
         );
 
-        // An adjustment is made on the y-axis so that whenever it is in between lines, the line where the center
+        // An adjustment is made on the y-axis so that whenever it is in between
+        // lines, the line where the center
         // of the floating cursor is will be selected.
         final adjustedClampedUpdatedOffset =
             clampedUpdatedOffset + Offset(0, render.floatingCursorHeight / 2);
@@ -221,7 +223,8 @@ class _CodeInputController extends ChangeNotifier
           adjustedClampedUpdatedOffset,
         )!;
 
-        // The offset at which the actual cursor would end up if floating cursor was terminated now.
+        // The offset at which the actual cursor would end up if floating cursor
+        // was terminated now.
         final snappedNewOffset = render.calculateTextPositionViewportOffset(
           newPosition,
         );
@@ -231,8 +234,10 @@ class _CodeInputController extends ChangeNotifier
         );
 
         if (clampedUpdatedOffset != updatedOffset) {
-          // When the cursor is at one of the edges, adjust the starting offset so that the floating cursor
-          // does not get "loose" when starting to move in the opposite direction.
+          // When the cursor is at one of the edges, adjust the starting offset
+          // so that the floating cursor
+          // does not get "loose" when starting to move in the opposite
+          // direction.
           _floatingCursorStartingOffset += clampedUpdatedOffset - updatedOffset;
         }
 
@@ -250,7 +255,8 @@ class _CodeInputController extends ChangeNotifier
               final snappedNewOffset = render
                   .calculateTextPositionViewportOffset(newPos);
 
-              // This step ensures that the preview cursor will keep updating when scrolling
+              // This step ensures that the preview cursor will keep updating
+              // when scrolling
               if (adjustedClampedUpdatedOffset.dx >
                   snappedNewOffset!.dx + render.textStyle.fontSize!) {
                 _floatingCursorController.updatePreviewCursorOffset(
@@ -268,7 +274,8 @@ class _CodeInputController extends ChangeNotifier
           }
         }
 
-        // Only turn on the preview cursor if we are away from the end of the line (relatively to the font size)
+        // Only turn on the preview cursor if we are away from the end of the
+        // line (relatively to the font size)
         if (adjustedClampedUpdatedOffset.dx >
             snappedNewOffset!.dx + render.textStyle.fontSize!) {
           _floatingCursorController.setFloatingCursorPositions(
@@ -301,7 +308,8 @@ class _CodeInputController extends ChangeNotifier
           finalPosition,
         );
 
-        // If the final selection is in not the viewport, make it visible without animating the floating cursor.
+        // If the final selection is in not the viewport, make it visible
+        // without animating the floating cursor.
         // Otherwise, play the floating cursor reset animation.
         if (finalOffset != null && (finalOffset.dx < 0 || finalOffset.dy < 0)) {
           render.makePositionCenterIfInvisible(
@@ -478,8 +486,9 @@ class _CodeInputController extends ChangeNotifier
         ),
       );
       _remoteEditingValue = _buildTextEditingValue();
-      connection.setEditingState(_remoteEditingValue!);
-      connection.show();
+      connection
+        ..setEditingState(_remoteEditingValue!)
+        ..show();
       _textInputConnection = connection;
     } else {
       _textInputConnection?.show();

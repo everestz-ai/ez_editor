@@ -1,13 +1,16 @@
 part of 'ez_editor.dart';
 
+/// Builds the find and replace panel.
 typedef CodeFindBuilder = PreferredSizeWidget Function(
   BuildContext context,
   CodeFindController controller,
   bool readonly,
 );
 
+/// The current value of the find panel.
 @immutable
 class CodeFindValue {
+  /// Creates a code find value.
   const new({
     required this.option,
     required this.replaceMode,
@@ -15,6 +18,7 @@ class CodeFindValue {
     this.searching = false,
   });
 
+  /// Creates an empty value.
   const new empty()
     : this(
         option: const CodeFindOption(
@@ -25,11 +29,19 @@ class CodeFindValue {
         replaceMode: false,
       );
 
+  /// The options used for the search.
   final CodeFindOption option;
+
+  /// Switches the panel to replace mode.
   final bool replaceMode;
+
+  /// The current search result, if any.
   final CodeFindResult? result;
+
+  /// Whether a search is in progress.
   final bool searching;
 
+  /// Creates a copy with the specified fields replaced.
   CodeFindValue copyWith({
     required CodeFindResult? result,
     CodeFindOption? option,
@@ -61,22 +73,31 @@ class CodeFindValue {
 
   @override
   String toString() {
-    return '{option: $option replaceMode: $replaceMode result: $result searching:$searching}';
+    return '{option: $option replaceMode: $replaceMode '
+        'result: $result searching:$searching}';
   }
 }
 
+/// The options used to search code.
 @immutable
 class CodeFindOption {
+  /// Creates a code find option.
   const new({
     required this.pattern,
     required this.caseSensitive,
     required this.regex,
   });
 
+  /// The text or regular expression to search for.
   final String pattern;
+
+  /// Whether matching is case sensitive.
   final bool caseSensitive;
+
+  /// Whether the pattern is a regular expression.
   final bool regex;
 
+  /// Creates a copy with the specified fields replaced.
   CodeFindOption copyWith({String? pattern, bool? caseSensitive, bool? regex}) {
     return CodeFindOption(
       pattern: pattern ?? this.pattern,
@@ -85,6 +106,7 @@ class CodeFindOption {
     );
   }
 
+  /// The compiled regular expression, if the pattern is valid.
   RegExp? get regExp {
     if (regex) {
       try {
@@ -117,8 +139,10 @@ class CodeFindOption {
   }
 }
 
+/// The result of a code search.
 @immutable
 class CodeFindResult {
+  /// Creates a code find result.
   const new({
     required this.index,
     required this.matches,
@@ -127,20 +151,33 @@ class CodeFindResult {
     required this.dirty,
   });
 
+  /// The index of the currently selected match, or -1 if there is none.
   final int index;
+
+  /// The matches found by the search.
   final List<CodeLineSelection> matches;
+
+  /// The options used for the search.
   final CodeFindOption option;
+
+  /// The code lines being searched.
   final CodeLines codeLines;
+
+  /// Whether this segment has changed since it was last rendered.
   final bool dirty;
 
+  /// The previous search result.
   CodeFindResult get previous =>
       copyWith(index: index == 0 ? matches.length - 1 : index - 1);
 
+  /// The next search result.
   CodeFindResult get next =>
       copyWith(index: index == matches.length - 1 ? 0 : index + 1);
 
+  /// The currently selected match, if any.
   CodeLineSelection? get currentMatch => index == -1 ? null : matches[index];
 
+  /// Creates a copy with the specified fields replaced.
   CodeFindResult copyWith({
     int? index,
     List<CodeLineSelection>? matches,
@@ -174,47 +211,68 @@ class CodeFindResult {
   int get hashCode => Object.hash(index, matches, option, codeLines, dirty);
 }
 
+/// Controls the find and replace panel.
 abstract class CodeFindController extends ValueNotifier<CodeFindValue?> {
+  /// Creates a code find controller.
   factory(
     CodeLineEditingController controller, [
     CodeFindValue? value,
   ]) => _CodeFindControllerImpl(controller, value);
 
+  /// The controller for the find input.
   TextEditingController get findInputController;
 
+  /// The controller for the replace input.
   TextEditingController get replaceInputController;
 
+  /// The focus node for the find input.
   FocusNode get findInputFocusNode;
 
+  /// The focus node for the replace input.
   FocusNode get replaceInputFocusNode;
 
+  /// Selections for every match, if any.
   List<CodeLineSelection>? get allMatchSelections;
 
+  /// A selection for the current match, if any.
   CodeLineSelection? get currentMatchSelection;
 
+  /// Switches the panel to find mode.
   void findMode();
 
+  /// Switches the panel to replace mode.
   void replaceMode();
 
+  /// Moves focus to the find input.
   void focusOnFindInput();
 
+  /// Moves focus to the replace input.
   void focusOnReplaceInput();
 
+  /// Toggles between find and replace modes.
   void toggleMode();
 
+  /// Closes the find panel.
   void close();
 
+  /// Toggles regular expression matching.
   void toggleRegex();
 
+  /// Toggles case-sensitive matching.
   void toggleCaseSensitive();
 
+  /// Selects the previous match.
   void previousMatch();
 
+  /// Selects the next match.
   void nextMatch();
 
+  /// Replaces the current match.
   void replaceMatch();
 
+  /// Replaces every match.
   void replaceAllMatches();
 
+  /// Converts a search match to a code line selection.
   CodeLineSelection? convertMatchToSelection(CodeLineSelection match);
 }

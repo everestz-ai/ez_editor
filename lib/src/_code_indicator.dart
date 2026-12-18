@@ -1,6 +1,8 @@
 part of 'ez_editor.dart';
 
+/// A render object that paints line numbers.
 class CodeLineNumberRenderObject extends RenderBox {
+  /// Creates a code line number render object.
   new({
     required CodeLineEditingController controller,
     required this._notifier,
@@ -128,10 +130,11 @@ class CodeLineNumberRenderObject extends RenderBox {
       // line offsets are not determined.
       return;
     }
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
-    );
+    canvas
+      ..save()
+      ..clipRect(
+        Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
+      );
     var firstLineIndex = _controller.index2lineIndex(
       value.paragraphs.first.index,
     );
@@ -184,8 +187,10 @@ class CodeLineNumberRenderObject extends RenderBox {
   }
 }
 
+/// A render object that paints chunk collapse and expand indicators.
 class CodeChunkIndicatorRenderObject extends RenderBox
     implements MouseTrackerAnnotation {
+  /// Creates a code chunk indicator render object.
   new({
     required this._width,
     required this._controller,
@@ -341,24 +346,27 @@ class CodeChunkIndicatorRenderObject extends RenderBox
     if (!_expandIndicatorVisible && !_collapseIndicatorVisible) {
       return;
     }
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
-    );
+    canvas
+      ..save()
+      ..clipRect(
+        Rect.fromLTWH(offset.dx, offset.dy, size.width, size.height),
+      );
     for (final paragraph in value.paragraphs) {
       final newOffset = offset + Offset(0, paragraph.offset.dy);
       final container = Size(_width, paragraph.preferredLineHeight);
       if (paragraph.chunkParent) {
         if (_expandIndicatorVisible) {
-          canvas.save();
-          canvas.translate(newOffset.dx, newOffset.dy);
+          canvas
+            ..save()
+            ..translate(newOffset.dx, newOffset.dy);
           _painter.paintExpandIndicator(canvas, container);
           canvas.restore();
         }
       } else if (_controller.canCollapse(paragraph.index)) {
         if (_collapseIndicatorVisible) {
-          canvas.save();
-          canvas.translate(newOffset.dx, newOffset.dy);
+          canvas
+            ..save()
+            ..translate(newOffset.dx, newOffset.dy);
           _painter.paintCollapseIndicator(canvas, container);
           canvas.restore();
         }
